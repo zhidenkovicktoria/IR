@@ -1,46 +1,30 @@
 {
   "raw_sizes": {
-    "en_ai.html": 2352729,
-    "en_cpp.html": 660438,
-    "en_java.html": 680867,
-    "en_python.html": 1015705,
+    "habr2.html": 138671,
+    "habr_sample.html": 120507,
     "ru_cpp.html": 819944,
     "ru_java.html": 569736,
     "wiki_python.html": 1134840
   },
   "extracted_sizes": {
-    "en_ai.html": 233417,
-    "en_cpp.html": 47331,
-    "en_java.html": 56428,
-    "en_python.html": 86193,
+    "habr2.html": 4381,
+    "habr_sample.html": 4966,
     "ru_cpp.html": 162622,
     "ru_java.html": 80359,
     "wiki_python.html": 168077
   },
   "documents": [
     {
-      "filename": "en_ai.html",
-      "raw_bytes": 2352729,
-      "extracted_bytes": 233417,
-      "title": "Artificial intelligence - Wikipedia"
+      "filename": "habr2.html",
+      "raw_bytes": 138671,
+      "extracted_bytes": 4381,
+      "title": "X5 Data Science meetup #3 / Хабр"
     },
     {
-      "filename": "en_cpp.html",
-      "raw_bytes": 660438,
-      "extracted_bytes": 47331,
-      "title": "C++ - Wikipedia"
-    },
-    {
-      "filename": "en_java.html",
-      "raw_bytes": 680867,
-      "extracted_bytes": 56428,
-      "title": "Java (programming language) - Wikipedia"
-    },
-    {
-      "filename": "en_python.html",
-      "raw_bytes": 1015705,
-      "extracted_bytes": 86193,
-      "title": "Python (programming language) - Wikipedia"
+      "filename": "habr_sample.html",
+      "raw_bytes": 120507,
+      "extracted_bytes": 4966,
+      "title": "Представлено открытое приложение OFGB (Oh Frick Go Back) для отключения рекламы в Windows 11 / Хабр"
     },
     {
       "filename": "ru_cpp.html",
