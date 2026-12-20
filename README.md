@@ -108,5 +108,29 @@ python3 zipf.py ../lab1/extracted/
 
 ```bash
 cd lab6
-python3 indexer.py ../lab1/extracted/ index.bin
+## Лабораторная работа №7 — Булев поиск
+
+Отчёт и код находятся в папке `lab7/`.
+
+### Структура lab7/
+
+- `search.py` — CLI-поиск (запросы из stdin)
+- `web.py` — веб-интерфейс (Flask)
+- `requirements.txt`
+- `report.md`
+
+### Запуск CLI
+
+```bash
+cd lab7
+python3 search.py ../lab6/index.bin
+```
+
+### Запуск веб-сервиса
+
+```bash
+pip install -r requirements.txt
+python3 web.py ../lab6/index.bin
+# открыть http://localhost:5000
+```
 ```
