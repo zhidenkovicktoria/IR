@@ -94,4 +94,19 @@ cd lab5
 python3 zipf.py ../lab1/extracted/
 ```
 
-Требуется matplotlib.
+## Лабораторная работа №6 — Булев индекс
+
+Отчёт и код находятся в папке `lab6/`.
+
+### Структура lab6/
+
+- `indexer.py` — построение бинарного индекса
+- `report.md` — отчёт с описанием формата
+- `index.bin` — пример построенного индекса (генерируется)
+
+### Запуск
+
+```bash
+cd lab6
+python3 indexer.py ../lab1/extracted/ index.bin
+```
