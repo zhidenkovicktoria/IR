@@ -22,3 +22,27 @@ python3 extract_text.py
 ```
 
 Требуется: Python 3, beautifulsoup4, lxml.
+
+## Лабораторная работа №2 — Поисковый робот
+
+Отчёт и код находятся в папке `lab2/`.
+
+### Структура lab2/
+
+- `crawler.py` — поисковый робот
+- `config.yaml` — пример конфигурации
+- `requirements.txt` — зависимости
+- `report.md` — отчёт
+
+### Запуск
+
+```bash
+# Запустить MongoDB
+docker run --name ir-mongo -d -p 27017:27017 mongo
+
+cd lab2
+pip install -r requirements.txt
+python3 crawler.py config.yaml
+```
+
+Робот поддерживает возобновление после остановки и переобкачку изменившихся документов.

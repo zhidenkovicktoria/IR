@@ -1,0 +1,23 @@
+# Пример конфигурации для поискового робота
+
+db:
+  host: localhost
+  port: 27017
+  database: infopoisk
+  # username: ""
+  # password: ""
+
+logic:
+  delay: 1.5                # задержка между запросами (секунды)
+  max_pages: 50             # максимальное количество новых страниц за один запуск
+  recrawl_interval_hours: 24  # через сколько часов переобкачивать существующие документы
+
+  seeds:
+    - url: https://ru.wikipedia.org/wiki/Python
+      source: wikipedia
+    - url: https://ru.wikipedia.org/wiki/Java
+      source: wikipedia
+    - url: https://habr.com/ru/
+      source: habr
+    - url: https://habr.com/ru/hubs/python/
+      source: habr
