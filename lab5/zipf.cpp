@@ -1,0 +1,63 @@
+// Лабораторная работа №5: Закон Ципфа (C++17)
+// Считает частоты, выводит ранги для построения графика.
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <vector>
+#include <unordered_map>
+#include <algorithm>
+#include <filesystem>
+#include <cstring>
+
+namespace fs = std::filesystem;
+
+std::vector<std::string> tokenize(const std::string& text) {
+    std::vector<std::string> tokens;
+    std::string cur;
+    for (unsigned char c : text) {
+        char lower = std::tolower(c);
+        if (std::isalnum(lower) || lower == '-' || lower == '\'') cur.push_back(lower);
+        else { if (cur.size() >= 2) tokens.push_back(cur); cur.clear(); }
+    }
+    if (cur.size() >= 2) tokens.push_back(cur);
+    return tokens;
+}
+
+std::string stem(const std::string& t) {
+    if (t.size() <= 3) return t;
+    static const char* suf[] = {"иями","ями","ами","ого","ему","ыми","ей","ий","ый","ая","ов","а","я","о","е","и","ing","ed","es","ly", nullptr};
+    for (int i = 0; suf[i]; i++) {
+        size_t n = strlen(suf[i]);
+        if (t.size() > n + 2 && t.compare(t.size() - n, n, suf[i]) == 0)
+            return t.substr(0, t.size() - n);
+    }
+    return t;
+}
+
+int main(int argc, char** argv) {
+    if (argc < 2) { std::cerr << "Использование: " << argv[0] << " <директория_txt>\n"; return 1; }
+    std::unordered_map<std::string, int> freq;
+    for (auto& e : fs::directory_iterator(argv[1])) {
+        if (e.path().extension() != ".txt") continue;
+        std::ifstream in(e.path());
+        std::string text((std::istreambuf_iterator<char>(in)), {});
+        for (auto& tok : tokenize(text)) freq[stem(tok)]++;
+    }
+    std::vector<std::pair<int, std::string>> ranked;
+    for (auto& [t, c] : freq) ranked.push_back({c, t});
+    std::sort(ranked.begin(), ranked.end(), [](auto& a, auto& b){ return a.first > b.first; });
+
+    std::cout << "Уникальных терминов: " << ranked.size() << "\n";
+    if (!ranked.empty()) std::cout << "Самый частый: " << ranked[0].second << " (" << ranked[0].first << ")\n";
+
+    // Вывод для графика: ранг частота
+    std::ofstream out("zipf_data.txt");
+    int C = ranked.empty() ? 1 : ranked[0].first;
+    for (size_t i = 0; i < ranked.size() && i < 5000; i++) {
+        out << (i+1) << " " << ranked[i].first << " " << (C / (double)(i+1)) << "\n";
+    }
+    out.close();
+    std::cout << "Данные для графика: zipf_data.txt\n";
+    std::cout << "Константа Ципфа C = " << C << "\n";
+    return 0;
+}
