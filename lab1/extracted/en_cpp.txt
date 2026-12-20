@@ -1,0 +1,3407 @@
+General-purpose programming language
+"cxx" and ".cxx" redirect here. For other uses, see
+CXX
+.
+C++
+Logo endorsed by the C++ standards committee
+Paradigms
+Multi-paradigm
+:
+procedural
+,
+imperative
+,
+functional
+,
+object-oriented
+,
+generic
+,
+modular
+,
+reflective
+[
+1
+]
+,
+Design by contract
+Family
+C
+Designed
+by
+Bjarne Stroustrup
+Developer
+ISO/IEC JTC 1 (Joint Technical Committee 1) / SC 22 (Subcommittee 22)
+/ WG 21 (Working Group 21)
+First
+appeared
+1985
+;
+41
+years ago
+(
+1985
+)
+Stable release
+C++23
+(ISO/IEC 14882:2024)
+/ 19
+October 2024
+;
+2 years ago
+(
+2024-10-19
+)
+Preview release
+C++26
+(N5032)
+[
+2
+]
+/ 15
+December 2025
+;
+12 months ago
+(
+2025-12-15
+)
+Typing discipline
+Static
+,
+strong
+,
+nominative
+,
+partially inferred
+OS
+Cross-platform
+Filename extensions
+.C, .cc, .cpp, .cxx,
+.c++
+, .h, .H, .hh, .hpp, .hxx,
+.h++
+.cppm, .ixx
+[
+3
+]
+Website
+isocpp
+.org
+Major
+implementations
+GCC
+,
+LLVM Clang
+,
+Microsoft Visual C++
+,
+Embarcadero C++Builder
+,
+Intel C++ Compiler
+,
+IBM XL C++
+,
+EDG
+Influenced by
+Ada
+,
+ALGOL 68
+,
+[
+4
+]
+BCPL
+,
+[
+5
+]
+C
+[
+a
+]
+,
+CLU
+,
+[
+4
+]
+F#
+,
+[
+6
+]
+[
+b
+]
+ML
+,
+Mesa
+,
+[
+4
+]
+Modula-2
+,
+[
+4
+]
+Simula
+,
+Smalltalk
+[
+4
+]
+Influenced
+Ada 95
+,
+C#
+,
+[
+7
+]
+C99
+,
+Carbon
+,
+Chapel
+,
+[
+8
+]
+Clojure
+,
+[
+9
+]
+D
+,
+Java
+,
+[
+10
+]
+JS++
+,
+[
+11
+]
+Lua
+,
+[
+12
+]
+Nim
+,
+[
+13
+]
+Objective-C++
+,
+Perl
+,
+PHP
+,
+Python
+,
+[
+14
+]
+Rust
+[
+15
+]
+C++ Programming
+at Wikibooks
+This article is part of
+a series
+on the
+C++ programming language
+C++ libraries
+Active Template Library
+Allegro
+Apache MXNet
+Apache Xerces
+Asio
+Bitpit
+Boost
+Botan
+C3D Toolkit
+Caffe
+Cinder
+ClanLib
+CMU Sphinx
+Crypto++
+C++ AMP
+C++ Standard Library
+C++/WinRT
+DevIL
+fastText
+FLTK
+Geospatial Data Abstraction Library
+General Polygon Clipper
+GLFW
+GraphicsMagick
+HarfBuzz
+High Efficiency Image File Format
+ImageMagick
+Integrated Performance Primitives
+International Components for Unicode
+ITK
+Jackets library
+JSBSim
+JUCE
+KDE Frameworks
+KFRlib
+LevelDB
+libcamera
+Libdash
+libLAS
+LibRaw
+libSBML
+libsigc++
+LIBSVM
+Libx
+LIVE555
+Loki
+Metakit
+Microsoft Cognitive Toolkit
+Microsoft Foundation Class Library
+Microsoft SEAL
+mlpack
+Mobile Robot Programming Toolkit
+MoltenVK
+Object Windows Library
+Open Asset Import Library
+Open Cascade
+OpenCV
+OpenFOAM
+OpenH264
+OpenImageIO
+Open Inventor
+OpenNN
+openFrameworks
+OpenRTM-aist
+OpenVDB
+Oracle Template Library
+Orfeo toolbox
+OR-Tools
+Parallel Patterns Library
+PhysX
+POCO C++ Libraries
+Poppler
+Protocol Buffers
+Qt
+QuantLib
+RocksDB
+ROOT
+ROS
+Scintilla
+SFML
+Shogun
+Skia
+Snappy
+Sound Object Library
+Stapl
+Standard Template Library
+TerraLib
+Tesseract OCR
+Threading Building Blocks
+ThreadWeaver
+TinyXML
+Tkrzw
+VDPAU
+VTD-XML
+Windows Template Library
+wxWidgets
+x265
+XGBoost
+C++ numerical libraries
+Adept
+Advanced Simulation Library
+ALGLIB
+Armadillo
+Blitz++
+CAPD
+CGAL
+Class Library for Numbers
+deal.II
+Dune
+Eigen
+GetFEM++
+GiNaC
+IML++
+IT++
+JAMA
+LAPACK++
+LEMON
+Math Kernel Library
+Matrix Template Library
+MFEM
+Netlib
+Number Theory Library
+PETSc
+PLplot
+SymbolicC++
+Template Numerical Toolkit
+Trilinos
+C++ IDEs
+Code::Blocks
+CodeLite
+C++Builder
+CLion
+Dev-C++
+Eclipse CDT
+Geany
+KDevelop
+Microsoft Visual Studio
+NetBeans
+OpenWatcom
+Qt Creator
+SlickEdit
+Ultimate++
+Understand
+Visual Studio Code
+Xcode
+C++ compilers
+AMD Optimizing C/C++ Compiler
+C++Builder
+Clang
+Comeau C/C++
+Digital Mars
+GCC
+HP aC++
+IBM XL C/C++
+Intel C++ Compiler
+Open64
+Oracle Developer Studio
+TenDRA
+Turbo C++
+Microsoft Visual C++
+Zig compiler
+C++ tools
+Akonadi
+BALL
+Boehm garbage collector
+CEGUI
+CMake
+Confidential Consortium Framework
+CppUnit
+DaviX
+Doxygen
+Fox toolkit
+GDB
+Google Test
+gtkmm
+HOOPS Visualize
+HPX
+LessTif
+MFC
+Rogue Wave
+TnFOX
+Ultimate++
+Valgrind
+Xcas
+See also
+C++ syntax
+Free software programmed in C++
+History of C++
+List of C++ software and tools
+List of C-family programming languages
+Outline of C++
+Computer programming
+portal
+C++ programming (Wikibooks)
+v
+t
+e
+C++
+[
+c
+]
+is a
+high-level
+,
+general-purpose programming language
+created by Danish computer scientist
+Bjarne Stroustrup
+. First released in 1985 as an extension of the
+C programming language
+, adding
+object-oriented
+(OOP) functionality and later expanding significantly with the addition of
+functional programming
+features. It supports
+low-level
+memory
+manipulation for systems like
+microcomputers
+and has been used for the creation and maintenance of
+Microsoft Windows
+. C++ has also added support for
+generic programming
+through the use of
+templates
+. It is usually implemented as a
+compiled language
+, and many vendors provide
+C++ compilers
+, including the
+Free Software Foundation
+,
+LLVM
+,
+Microsoft
+,
+Intel
+,
+Embarcadero
+,
+Oracle
+, and
+IBM
+.
+[
+17
+]
+C++ was designed with
+systems programming
+and
+embedded
+, resource-constrained
+software
+and large systems in mind, with
+performance
+, efficiency, and flexibility of use as its design highlights.
+[
+18
+]
+C++ has also been found useful in many other contexts, with key strengths being software infrastructure and resource-constrained applications,
+[
+18
+]
+including
+desktop applications
+,
+video games
+,
+servers
+(e.g.,
+e-commerce
+,
+web search
+, or
+databases
+), and performance-critical applications (e.g.,
+telephone switches
+or
+space probes
+).
+[
+19
+]
+C++ is standardized by the
+International Organization for Standardization
+(ISO), with the latest standard version ratified and published by ISO in October 2024 as
+ISO/IEC 14882:2024
+(informally known as
+C++23
+).
+[
+20
+]
+The C++
+programming language
+was initially standardized in 1998 as
+ISO/IEC 14882:1998
+, which was then amended by the
+C++03
+,
+C++11
+,
+C++14
+,
+C++17
+, and
+C++20
+standards. The next
+C++23
+standard superseded these with new features and an enlarged
+standard library
+. Before the initial standardization in 1998, C++ was developed by Stroustrup at
+Bell Labs
+since 1979 as an extension of the C language; he wanted an efficient and flexible language similar to C that also provided
+high-level features
+for program organization.
+[
+21
+]
+Since 2012, C++ has been on a three-year release schedule
+[
+22
+]
+with C++29 as the next planned standard.
+[
+23
+]
+History
+Bjarne Stroustrup
+, the creator of C++, in his AT&T
+New Jersey
+office,
+c.
+2000
+In 1979,
+Bjarne Stroustrup
+, a Danish
+computer scientist
+, began work on "
+C with Classes
+", the predecessor to C++.
+[
+24
+]
+Initially, Stroustrup's "C with Classes" added features to the C compiler, Cpre, including
+classes
+,
+derived classes
+,
+strong typing
+,
+inlining
+, and
+default arguments
+.
+[
+16
+]
+A quiz on C++11 features being given in Paris in 2015
+In 1982, Stroustrup began designing a cleaned-up and extended successor to C with Classes, using traditional compiler technology.
+[
+25
+]
+The language was briefly called C84 before the name C++ was adopted; the name was suggested by Rick Mascitti and refers to C's
+++
+increment operator
+.
+[
+25
+]
+[
+26
+]
+The resulting language included
+virtual functions
+, function and
+operator overloading
+,
+references
+,
+const
+, improved
+type checking
+, user-controlled free-store memory allocation (
+new
+/
+delete
+), and BCPL-style single-line
+//
+comments.
+[
+25
+]
+Stroustrup also designed and implemented
+Cfront
+, the C++ compiler
+front end
+, between spring 1982 and summer 1983.
+[
+25
+]
+In 1985, the first edition of
+The C++ Programming Language
+was released, which became the definitive reference for the language, as there was not yet an official standard.
+[
+27
+]
+The first commercial implementation of C++ was released in October of the same year.
+[
+24
+]
+In 1989, C++ 2.0 was released, followed by the updated second edition of
+The C++ Programming Language
+in 1991.
+[
+28
+]
+New features in 2.0 included multiple inheritance, abstract classes, static member functions,
+const member functions
+, and protected members. In 1990,
+The Annotated C++ Reference Manual
+was published. This work became the basis for the future standard. Later feature additions included
+templates
+,
+exceptions
+,
+namespaces
+, new
+casts
+, and a
+Boolean type
+.
+In 1998, C++98 was released, standardizing the language, and a minor update (
+C++03
+) was released in 2003.
+After C++98, C++ evolved relatively slowly until, in 2011, the
+C++11
+standard was released, adding numerous new features, enlarging the standard library further, and providing more facilities to C++ programmers. After a minor
+C++14
+update released in December 2014, various new additions were introduced in
+C++17
+.
+[
+29
+]
+After becoming finalized in February 2020,
+[
+30
+]
+a draft of the C++20 standard was approved on 4 September 2020, and officially published on 15 December 2020.
+[
+31
+]
+[
+32
+]
+On January 3, 2018, Stroustrup was announced as the 2018 winner of the
+Charles Stark Draper Prize
+for Engineering, "for conceptualizing and developing the C++ programming language".
+[
+33
+]
+In December 2022, C++ ranked third on the
+TIOBE index
+, surpassing
+Java
+for the first time in the history of the index.
+As of November
+2024
+[
+update
+]
+, the language ranks second after
+Python
+, with Java being in third.
+[
+34
+]
+In March 2025, Stroustrup issued a call for the language community to defend it. Since the language allows manual memory management, bugs that represent security risks such as
+buffer overflow
+may be introduced in programs when inadvertently misused by the programmer.
+[
+35
+]
+Etymology
+According to Stroustrup, "the name signifies the evolutionary nature of the changes from C."
+[
+36
+]
+This name is credited to Rick Mascitti (mid-1983)
+[
+16
+]
+and was first used in December 1983. When Mascitti was questioned informally in 1992 about the naming, he indicated that it was given in a
+tongue-in-cheek
+spirit. The name comes from C's
+++
+operator
+(which
+increments
+the
+value
+of a
+variable
+) and a common
+naming convention
+of using "+" to indicate an enhanced computer program.
+During C++'s development period, the language had been referred to as "new C" and "C with Classes"
+[
+16
+]
+[
+37
+]
+before acquiring its final name.
+Philosophy
+Throughout C++'s life, its development and evolution has been guided by a set of principles:
+[
+38
+]
+It must be driven by actual problems and its features should be immediately useful in real world programs.
+Every feature should be implementable (with a reasonably obvious way to do so).
+Programmers should be free to pick their own programming style, and that style should be fully supported by C++.
+Allowing a useful feature is more important than preventing every possible misuse of C++.
+It should provide facilities for organizing programs into separate, well-defined parts, and provide facilities for combining separately developed parts.
+No implicit violations of the
+type system
+(but allow explicit violations; that is, those explicitly requested by the programmer).
+User-created types need to have the same support and performance as built-in types.
+Unused features should not negatively impact created executables (e.g. in lower performance).
+There should be no language beneath C++ (except
+assembly language
+).
+C++ should work alongside other existing
+programming languages
+, rather than fostering its own separate and incompatible
+programming environment
+.
+If the programmer's intent is unknown, allow the programmer to specify it by providing manual control.
+Standardization
+Main articles:
+C++03
+,
+C++11
+,
+C++14
+,
+C++17
+,
+C++20
+,
+C++23
+,
+C++26
+, and
+C++29
+C++ standards
+Year
+ISO/IEC Standard
+Informal name
+1998
+14882:1998
+[
+39
+]
+C++98
+2003
+14882:2003
+[
+40
+]
+C++03
+2011
+14882:2011
+[
+41
+]
+C++11
+, C++0x
+2014
+14882:2014
+[
+42
+]
+C++14
+, C++1y
+2017
+14882:2017
+[
+43
+]
+C++17
+, C++1z
+2020
+14882:2020
+[
+44
+]
+C++20
+, C++2a
+2024
+14882:2024
+[
+20
+]
+C++23
+, C++2b
+TBA
+C++26
+, C++2c
+TBA
+C++29
+, C++2d
+C++ is standardized by an
+ISO
+working group known as
+JTC1/SC22/WG21
+. The working group holds three week-long meetings each year.
+[
+45
+]
+So far, it has published seven revisions of the C++ standard and is currently working on the next revision,
+C++26
+.
+Scene during the C++ standards committee meeting in Stockholm in 1996
+In 1998, the ISO working group standardized C++ for the first time as
+ISO/IEC 14882:1998
+, which is informally known as
+C++98
+. In 2003, it published a new version of the C++ standard called
+ISO/IEC 14882:2003
+, which fixed problems identified in C++98.
+The next major revision of the standard was informally referred to as "C++0x", but it was not released until 2011.
+[
+46
+]
+C++11
+(14882:2011) included many additions to both the core language and the standard library.
+[
+41
+]
+In 2014,
+C++14
+(also known as C++1y) was released as a small extension to C++11, featuring mainly bug fixes and small improvements.
+[
+47
+]
+The Draft International Standard ballot procedures completed in mid-August 2014.
+[
+48
+]
+After C++14, a major revision
+C++17
+, informally known as C++1z, was completed by the ISO C++ committee in mid July 2017 and was approved and published in December 2017.
+[
+49
+]
+As part of the standardization process, ISO also publishes
+technical reports and specifications
+:
+ISO/IEC TR 18015:2006
+[
+50
+]
+on the use of C++ in embedded systems and on performance implications of C++ language and library features,
+ISO/IEC TR 19768:2007
+[
+51
+]
+(also known as the
+C++ Technical Report 1
+) on library extensions mostly integrated into
+C++11
+,
+ISO/IEC TR 29124:2010
+[
+52
+]
+on special mathematical functions, integrated into
+C++17
+,
+ISO/IEC TR 24733:2011
+[
+53
+]
+on
+decimal floating-point
+arithmetic,
+ISO/IEC TS 18822:2015
+[
+54
+]
+on the standard filesystem library, integrated into
+C++17
+,
+ISO/IEC TS 19570:2015
+[
+55
+]
+on
+parallel
+versions of the standard library algorithms, integrated into
+C++17
+,
+ISO/IEC TS 19841:2015
+[
+56
+]
+on software
+transactional memory
+,
+ISO/IEC TS 19568:2015
+[
+57
+]
+on a new set of library extensions, some of which are already integrated into
+C++17
+,
+ISO/IEC TS 19217:2015
+[
+58
+]
+on the C++
+concepts
+, integrated into
+C++20
+,
+ISO/IEC TS 19571:2016
+[
+59
+]
+on the library extensions for concurrency, some of which are already integrated into
+C++20
+,
+ISO/IEC TS 19568:2017
+[
+60
+]
+on a new set of general-purpose library extensions,
+ISO/IEC TS 21425:2017
+[
+61
+]
+on the library extensions for ranges, integrated into
+C++20
+,
+ISO/IEC TS 22277:2017
+[
+62
+]
+on coroutines, integrated into
+C++20
+,
+ISO/IEC TS 19216:2018
+[
+63
+]
+on the networking library,
+ISO/IEC TS 21544:2018
+[
+64
+]
+on
+modules
+, integrated into
+C++20
+,
+ISO/IEC TS 19570:2018
+[
+65
+]
+on a new set of library extensions for parallelism
+ISO/IEC TS 23619:2021
+[
+66
+]
+on new extensions for
+reflective programming
+(reflection),
+ISO/IEC TS 9922:2024
+[
+67
+]
+on new set of concurrency extensions, and
+ISO/IEC TS 19568:2024
+[
+68
+]
+on another new set of library extensions.
+More technical specifications are in development and pending approval.
+Language
+Main article:
+C++ syntax
+The C++ language has two main components: a direct mapping of hardware features provided primarily by the C subset, and zero-overhead abstractions based on those mappings. Stroustrup describes C++ as "a light-weight abstraction programming language [designed] for building and using efficient and elegant abstractions";
+[
+18
+]
+and "offering both hardware access and abstraction is the basis of C++. Doing it efficiently is what distinguishes it from other languages."
+[
+69
+]
+C++ inherits most of
+C's syntax
+. A
+hello world program that conforms to the C standard
+is also a valid C++ hello world program. The following is adapted from Bjarne Stroustrup's version of the
+Hello world program
+that uses the
+C++ Standard Library
+stream facility to write a message to
+standard output
+:
+[
+70
+]
+[
+71
+]
+[
+d
+]
+#include
+<iostream>
+int
+main
+()
+{
+std
+::
+cout
+<<
+"Hello, world!
+\n
+"
+;
+}
+Since
+C++23
+, with the introduction of
+std::print
+functions and
+module
+std
+, this can be expressed less verbosely as:
+import
+std
+;
+int
+main
+()
+{
+std
+::
+println
+(
+"Hello, world!"
+);
+}
+Standard library
+The draft "Working Paper" standard that became approved as C++98; half of its size was devoted to the C++ Standard Library.
+Main article:
+C++ Standard Library
+The C++ standard specifies both the core language and the standard
+library
+. The library clauses describe the contents of the library, how a well-formed C++ program uses it, and the requirements placed on conforming implementations.
+[
+72
+]
+The standard library is organized into areas such as language support, diagnostics,
+memory management
+,
+metaprogramming
+, general utilities,
+containers
+,
+iterators
+,
+ranges
+,
+algorithms
+,
+strings
+,
+text processing
+,
+numerics
+, time,
+input/output
+, and
+concurrency
+support.
+[
+72
+]
+It also provides the facilities of the
+C standard library
+through C++
+headers
+such as
+<cstdio>
+and
+<cstdlib>
+; except for names defined as
+macros
+in C, these declarations are placed in
+namespace
+std
+.
+[
+73
+]
+Library facilities are traditionally made available by including standard headers, for example
+#include
+<vector>
+. Since C++20, importable standard library headers may also be imported as header units. C++23 added the named standard library modules
+std
+and
+std.compat
+:
+std
+exports declarations in namespace
+std
+, while
+std.compat
+also exports corresponding global namespace declarations for C library facilities.
+[
+74
+]
+A major influence on the standard library was the
+Standard Template Library
+(STL), a generic programming library proposed to the C++ standards committee by Alexander Stepanov and Meng Lee in 1994. Its model of containers, iterators, and generic algorithms became part of the Standard C++ Library, although the standard library also includes many other facilities, such as input/output, localization, diagnostics, and the C library subset.
+[
+75
+]
+[
+76
+]
+C++ Core Guidelines
+The C++ Core Guidelines
+[
+77
+]
+are an initiative led by Stroustrup and
+Herb Sutter
+, the convener and chair of the C++ ISO Working Group, to help programmers write 'Modern C++' by using best practices for the language standards C++11 and newer, and to help developers of compilers and static checking tools to create rules for catching bad programming practices. The main aim is to efficiently and consistently write type and resource safe C++. Despite this, the guidelines are not endorsed by the ISO C++ standards committee and do not represent the consensus of the committee.
+[
+78
+]
+The Core Guidelines were announced
+[
+79
+]
+in the opening keynote at CPPCon 2015.
+The Guidelines are accompanied by the Guideline Support Library (GSL), a header-only library of types and functions to implement the Core Guidelines and static checker tools for enforcing Guideline rules.
+[
+80
+]
+One of the largest implementations of this is Microsoft's implementation.
+[
+81
+]
+Many of the existing features in the GSL have been later integrated into the language, such as
+std::byte
+, smart pointers, and
+std::span
+.
+[
+81
+]
+Compatibility
+To give compiler vendors greater freedom, the C++ standards committee decided not to dictate the implementation of
+name mangling
+,
+exception handling
+, and certain other features.
+[
+which?
+]
+The downside of this decision is that
+object code
+produced by different
+compilers
+is expected to be incompatible. There are, however, attempts to standardize compilers for particular machines or
+operating systems
+. For example, the Itanium C++ ABI is processor-independent (despite its name) and is implemented by GCC and Clang.
+[
+82
+]
+With C
+Main article:
+Compatibility of C and C++
+C++ is often considered to be a superset of
+C
+but this is not strictly true.
+[
+83
+]
+Most C code can easily be made to compile correctly in C++ but there are a few differences that cause some valid C code to be invalid or behave differently in C++. For example, C allows implicit conversion from
+void
+*
+to other pointer types but C++ does not (for type safety reasons). Also, C++ defines many new keywords, such as
+new
+and
+class
+, which may be used as identifiers (for example, variable names) in a C program.
+Some incompatibilities have been removed by the 1999 revision of the C standard (
+C99
+), which now supports C++ features such as line comments (
+//
+) and declarations mixed with code. On the other hand, C99 introduced a number of new features that C++ did not support that were incompatible or redundant in C++, such as
+variable-length arrays
+, native complex-number types (however, the
+std
+::
+complex
+class in the C++ standard library provides similar functionality, although not code-compatible), designated initializers,
+compound literals
+, and the
+restrict
+keyword.
+[
+84
+]
+Some of the C99-introduced features were included in the subsequent version of the C++ standard,
+C++11
+(out of those which were not redundant).
+[
+85
+]
+[
+86
+]
+[
+87
+]
+However, the C++11 standard introduces new incompatibilities, such as disallowing assignment of a string literal to a character pointer, which remains valid C. Additionally, compilers may extend the C programming language without making a corresponding extension to C++. For example, the nested functions extension in GCC is supported for C but not for C++.
+[
+88
+]
+To intermix C and C++ code, any function declaration or definition that is to be called from/used both in C and C++ must be declared with C linkage by placing it within an
+extern
+"C"
+{
+/*...*/
+}
+block. Such a function may not rely on features depending on
+name mangling
+(i.e., function overloading).
+Inline assembly
+Programs developed in C or C++ often use inline assembly to take advantage of its low-level functionalities, greater speed, and enhanced control compared to high-level programming languages
+[
+89
+]
+[
+90
+]
+when optimizing for performance is essential. C++ provides support for embedding
+assembly
+language using asm declarations,
+[
+91
+]
+but the compatibility of
+inline assembly
+varies significantly between
+compilers
+and architectures. Unlike high-level language features such as
+Python
+or
+Java
+, assembly code is highly dependent on the underlying processor and compiler implementation.
+Variations across compilers
+Different C++ compilers implement inline assembly in distinct ways.
+GCC (
+GNU Compiler Collection
+) and
+Clang
+:
+[
+92
+]
+Both compilers use the GCC extended inline assembly syntax, using the
+__asm__
+keyword instead of
+asm
+when writing code that can be compiled with
+-
+ansi
+and
+-
+std
+options, which allows specifying input/output operands and clobbered registers. This approach is also adopted elsewhere, including by Intel
+[
+93
+]
+and IBM
+[
+94
+]
+compilers.
+MSVC (
+Microsoft Visual C++
+): The inline assembler is built into the compiler. Previously supported inline assembly via the
+__asm
+keyword, but this support has been removed in 64-bit mode, requiring separate .asm modules instead.
+[
+95
+]
+TI ARM Clang and Embedded Compilers:
+[
+96
+]
+Some embedded system compilers, like Texas Instruments' TI Arm Clang, allow inline assembly but impose stricter rules to avoid conflicts with register conventions and calling conventions.
+Interoperability between C++ and Assembly
+C++ provides two primary methods of integrating ASM code: standalone assembly files, where assembly code is written separately and linked with C++ code.
+[
+97
+]
+And
+inline assembly
+, where assembly code is embedded within C++ code using compiler-specific extensions.
+See also
+Computer programming portal
+Wikibooks has a book on the topic of:
+C++ Programming
+Carbon (programming language)
+—  development at Google to potentially be a successor to C++
+Comparison of programming languages
+List of C++ compilers
+List of C++ software and tools
+List of C++ programming books
+Outline of C++
+Category:C++ libraries
+Notes
+↑
+see
+C with Classes
+↑
+For the idea of the C++20 stackless coroutines.
+↑
+Pronounced
+/
+ˈ
+s
+iː
+p
+l
+ʌ
+s
+p
+l
+ʌ
+s
+/
+SEE
+PLUSS
+PLUSS
+[
+16
+]
+and sometimes abbreviated as
+CPP
+or
+CXX
+.
+↑
+This code is adapted from Bjarne Stroustrup's errata page (p. 633). He addresses the use of
+'\n'
+rather than
+std::endl
+. Also see
+Can I write "void main()"?
+Archived
+2 July 2020 at the
+Wayback Machine
+for an explanation of the implicit
+return 0;
+in the
+main
+function. This implicit return is
+not
+available in other functions.
+References
+↑
+Wyatt Childers; et
+al. (26 June 2024).
+"P2996R4 - Reflection for C++26"
+.
+isocpp.org
+. WG21.
+↑
+"N5032: Working Draft, Programming Languages — C++"
+(PDF)
+.
+ISO/IEC JTC 1/SC 22
+. 15 December 2025
+. Retrieved
+29 April
+2026
+.
+↑
+"Overview of modules in C++"
+. Microsoft. 24 April 2023.
+1
+2
+3
+4
+5
+Stroustrup, Bjarne (1996). "A history of C++: 1979-1991".
+History of programming languages---II
+.
+ACM
+. pp.
+699–
+769.
+doi
+:
+10.1145/234286.1057836
+.
+↑
+Stroustrup, Bjarne (16 December 2021).
+"C++20: Reaching for the Aims of C++ - Bjarne Stroustrup - CppCon 2021"
+. CppCon.
+Archived
+from the original on 30 December 2021
+. Retrieved
+30 December
+2021
+.
+↑
+Stroustrup, Bjarne (12 June 2020).
+"Thriving in a crowded and changing world: C++ 2006–2020"
+.
+Proceedings of the ACM on Programming Languages
+.
+4
+(HOPL). Association for Computing Machinery (ACM):
+1–
+168.
+doi
+:
+10.1145/3386320
+.
+ISSN
+2475-1421
+.
+S2CID
+219603741
+.
+↑
+Naugler, David (May 2007). "C# 2.0 for C++ and Java programmer: conference workshop".
+Journal of Computing Sciences in Colleges
+.
+22
+(5).
+Although C# has been strongly influenced by Java it has also been strongly influenced by C++ and is best viewed as a descendant of both C++ and Java.
+↑
+"Chapel spec (Acknowledgements)"
+(PDF)
+. Cray Inc. 1 October 2015.
+Archived
+(PDF)
+from the original on 24 June 2018
+. Retrieved
+14 January
+2016
+.
+↑
+Fogus, Michael.
+"Rich Hickey Q&A"
+.
+Code Quarterly
+. Archived from
+the original
+on 11 January 2017
+. Retrieved
+11 January
+2017
+.
+↑
+Harry. H. Chaudhary (28 July 2014).
+"Cracking The Java Programming Interview
+:: 2000+ Java Interview Que/Ans"
+.
+Archived
+from the original on 27 May 2021
+. Retrieved
+29 May
+2016
+.
+↑
+Roger Poon (1 May 2017).
+"Scaling JS++: Abstraction, Performance, and Readability"
+.
+Archived
+from the original on 11 May 2020
+. Retrieved
+21 April
+2020
+.
+↑
+"The evolution of an extension language: a history of Lua"
+.
+www.lua.org
+. Retrieved
+4 January
+2023
+.
+↑
+"FAQ Nim Programming Language"
+.
+Archived
+from the original on 11 July 2017
+. Retrieved
+21 April
+2020
+.
+↑
+"9. Classes — Python 3.6.4 documentation"
+.
+docs.python.org
+.
+Archived
+from the original on 23 October 2012
+. Retrieved
+9 January
+2018
+.
+↑
+"Influences - The Rust Reference"
+.
+doc.rust-lang.org
+. Retrieved
+4 January
+2023
+.
+1
+2
+3
+4
+Stroustrup, Bjarne.
+"A History of C ++
+: 1979− 1991"
+(PDF)
+.
+Archived
+(PDF)
+from the original on 2 February 2019
+. Retrieved
+18 July
+2013
+.
+↑
+Stroustrup, Bjarne
+(1997). "1".
+The C++ Programming Language
+(Third
+ed.). Addison-Wesley.
+ISBN
+0-201-88954-4
+.
+OCLC
+59193992
+.
+1
+2
+3
+Stroustrup, B. (6 May 2014).
+"Lecture:The essence of C++. University of Edinburgh"
+.
+YouTube
+.
+Archived
+from the original on 28 April 2015
+. Retrieved
+12 June
+2015
+.
+↑
+Stroustrup, Bjarne (17 February 2014).
+"C++ Applications"
+.
+stroustrup.com
+.
+Archived
+from the original on 4 April 2021
+. Retrieved
+5 May
+2014
+.
+1
+2
+"ISO/IEC 14882:2024"
+. International Organization for Standardization
+. Retrieved
+21 October
+2020
+.
+↑
+"Bjarne Stroustrup's Homepage"
+.
+www.stroustrup.com
+.
+Archived
+from the original on 14 May 2019
+. Retrieved
+15 May
+2013
+.
+↑
+"C++ IS schedule"
+(PDF)
+.
+Archived
+(PDF)
+from the original on 10 August 2020
+. Retrieved
+9 August
+2020
+.
+↑
+"C++29 - cppreference.com"
+.
+cppreference.com
+. Retrieved
+10 July
+2026
+.
+1
+2
+Stroustrup, Bjarne (7 March 2010).
+"Bjarne Stroustrup's FAQ: When was C++ invented?"
+.
+stroustrup.com
+.
+Archived
+from the original on 6 February 2016
+. Retrieved
+16 September
+2010
+.
+1
+2
+3
+4
+Stroustrup, Bjarne (March 1993).
+A History of C++: 1979–1991
+(PDF)
+. The Second ACM SIGPLAN Conference on History of Programming Languages. Association for Computing Machinery. pp.
+271–
+297.
+doi
+:
+10.1145/154766.155375
+. Retrieved
+9 June
+2026
+.
+↑
+Malloy, Rich (August 1988).
+"The Origin of C++"
+(PDF)
+.
+BYTE
+. p.
+216
+. Retrieved
+9 June
+2026
+.
+↑
+Stroustrup, Bjarne.
+"The C++ Programming Language"
+(First
+ed.).
+Archived
+from the original on 9 August 2012
+. Retrieved
+16 September
+2010
+.
+↑
+Stroustrup, Bjarne.
+"The C++ Programming Language"
+(Second
+ed.).
+Archived
+from the original on 9 August 2012
+. Retrieved
+16 September
+2010
+.
+↑
+Sutter, Herb (30 June 2016).
+"Trip report: Summer ISO C++ standards meeting (Oulu)"
+.
+herbsutter.com
+. Archived from
+the original
+on 8 October 2016.
+the next standard after C++17 will be C++20
+↑
+Dusíková, Hana (6 November 2019).
+"N4817: 2020 Prague Meeting Invitation and Information"
+(PDF)
+.
+Archived
+(PDF)
+from the original on 29 December 2019
+. Retrieved
+13 February
+2020
+.
+↑
+"Current Status"
+.
+isocpp.org
+.
+Archived
+from the original on 8 September 2020
+. Retrieved
+7 September
+2020
+.
+↑
+"C++20 Approved -- Herb Sutter"
+.
+isocpp.org
+.
+Archived
+from the original on 11 September 2020
+. Retrieved
+8 September
+2020
+.
+↑
+"Computer Science Pioneer Bjarne Stroustrup to Receive the 2018 Charles Stark Draper Prize for Engineering"
+(Press release). National Academy of Engineering. 3 January 2018. Archived from
+the original
+on 3 January 2018
+. Retrieved
+14 December
+2021
+.
+↑
+TIOBE (November 2024).
+"TIOBE Index for November 2024"
+.
+TIOBE.com
+. TIOBE Company.
+Archived
+from the original on 18 November 2024
+. Retrieved
+18 November
+2024
+.
+↑
+Claburn, Thomas (2 March 2025).
+"C++ creator calls for help to defend programming language from 'serious attacks'
+"
+.
+The Register
+. Retrieved
+5 March
+2025
+.
+↑
+"Bjarne Stroustrup's FAQ
+– Where did the name "C++" come from?"
+.
+Archived
+from the original on 6 February 2016
+. Retrieved
+16 January
+2008
+.
+↑
+"C For C++ Programmers"
+.
+Northeastern University
+. Archived from
+the original
+on 17 November 2010
+. Retrieved
+7 September
+2015
+.
+↑
+Stroustrup, Bjarne.
+"Evolving a language in and for the real world: C++ 1991-2006"
+(PDF)
+.
+Archived
+(PDF)
+from the original on 20 November 2007
+. Retrieved
+14 August
+2013
+.
+↑
+"ISO/IEC 14882:1998"
+. International Organization for Standardization.
+Archived
+from the original on 15 January 2017
+. Retrieved
+23 November
+2018
+.
+↑
+"ISO/IEC 14882:2003"
+. International Organization for Standardization.
+Archived
+from the original on 13 August 2021
+. Retrieved
+23 November
+2018
+.
+1
+2
+"ISO/IEC 14882:2011"
+. International Organization for Standardization.
+Archived
+from the original on 27 May 2016
+. Retrieved
+23 November
+2018
+.
+↑
+"ISO/IEC 14882:2014"
+. International Organization for Standardization.
+Archived
+from the original on 29 April 2016
+. Retrieved
+23 November
+2018
+.
+↑
+"ISO/IEC 14882:2017"
+. International Organization for Standardization.
+Archived
+from the original on 29 January 2013
+. Retrieved
+2 December
+2017
+.
+↑
+"ISO/IEC 14882:2020"
+. International Organization for Standardization.
+Archived
+from the original on 16 December 2020
+. Retrieved
+16 December
+2020
+.
+↑
+"Meetings and Participation"
+.
+News, Status & Discussion About Standard C++
+. The Standard C++ Foundation
+. Retrieved
+6 September
+2025
+.
+↑
+"We have an international standard: C++0x is unanimously approved"
+.
+Sutter's Mill
+. 12 August 2011.
+Archived
+from the original on 28 June 2018
+. Retrieved
+23 November
+2018
+.
+↑
+"The Future of C++"
+.
+Archived
+from the original on 23 October 2018
+. Retrieved
+23 November
+2018
+–
+via channel9.msdn.com.
+↑
+"We have C++14!
+: Standard C++"
+.
+isocpp.org
+.
+Archived
+from the original on 19 August 2014
+. Retrieved
+19 August
+2014
+.
+↑
+Sutter, Herb (15 July 2017).
+"Trip report: Summer ISO C++ standards meeting (Toronto)"
+.
+Archived
+from the original on 6 August 2017
+. Retrieved
+4 August
+2017
+.
+↑
+"ISO/IEC TR 18015:2006"
+. International Organization for Standardization.
+Archived
+from the original on 15 January 2019
+. Retrieved
+15 February
+2019
+.
+↑
+"ISO/IEC TR 19768:2007"
+. International Organization for Standardization.
+Archived
+from the original on 4 March 2016
+. Retrieved
+15 February
+2019
+.
+↑
+"ISO/IEC TR 29124:2010"
+. International Organization for Standardization.
+Archived
+from the original on 12 January 2019
+. Retrieved
+15 February
+2019
+.
+↑
+"ISO/IEC TR 24733:2011"
+. International Organization for Standardization.
+Archived
+from the original on 15 January 2019
+. Retrieved
+15 February
+2019
+.
+↑
+"ISO/IEC TS 18822:2015"
+. International Organization for Standardization.
+Archived
+from the original on 15 January 2019
+. Retrieved
+15 February
+2019
+.
+↑
+"ISO/IEC TS 19570:2015"
+. International Organization for Standardization.
+Archived
+from the original on 15 January 2019
+. Retrieved
+15 February
+2019
+.
+↑
+"ISO/IEC TS 19841:2015"
+. International Organization for Standardization.
+Archived
+from the original on 15 January 2019
+. Retrieved
+15 February
+2019
+.
+↑
+"ISO/IEC TS 19568:2015"
+. International Organization for Standardization.
+Archived
+from the original on 15 January 2019
+. Retrieved
+15 February
+2019
+.
+↑
+"ISO/IEC TS 19217:2015"
+. International Organization for Standardization.
+Archived
+from the original on 15 January 2019
+. Retrieved
+15 February
+2019
+.
+↑
+"ISO/IEC TS 19571:2016"
+. International Organization for Standardization.
+Archived
+from the original on 15 January 2019
+. Retrieved
+15 February
+2019
+.
+↑
+"ISO/IEC TS 19568:2017"
+. International Organization for Standardization.
+Archived
+from the original on 15 January 2019
+. Retrieved
+15 February
+2019
+.
+↑
+"ISO/IEC TS 21425:2017"
+. International Organization for Standardization.
+Archived
+from the original on 15 January 2019
+. Retrieved
+15 February
+2019
+.
+↑
+"ISO/IEC TS 22277:2017"
+. International Organization for Standardization.
+Archived
+from the original on 15 January 2019
+. Retrieved
+15 February
+2019
+.
+↑
+"ISO/IEC TS 19216:2018"
+. International Organization for Standardization.
+Archived
+from the original on 15 January 2019
+. Retrieved
+15 February
+2019
+.
+↑
+"ISO/IEC TS 21544:2018"
+. International Organization for Standardization.
+Archived
+from the original on 15 January 2019
+. Retrieved
+15 February
+2019
+.
+↑
+"ISO/IEC TS 19570:2018"
+. International Organization for Standardization.
+Archived
+from the original on 15 January 2019
+. Retrieved
+15 February
+2019
+.
+↑
+"ISO/IEC TS 23619:2021"
+. International Organization for Standardization.
+Archived
+from the original on 15 December 2018
+. Retrieved
+11 October
+2021
+.
+↑
+"ISO/IEC TS 9922:2024"
+. International Organization for Standardization.
+Archived
+from the original on 1 April 2025
+. Retrieved
+1 April
+2025
+.
+↑
+"ISO/IEC TS 19568:2024"
+. International Organization for Standardization.
+Archived
+from the original on 25 February 2025
+. Retrieved
+1 April
+2025
+.
+↑
+B. Stroustrup (interviewed by Sergio De Simone) (30 April 2015).
+"Stroustrup: Thoughts on C++17 - An Interview"
+.
+Archived
+from the original on 8 July 2015
+. Retrieved
+8 July
+2015
+.
+↑
+Stroustrup, Bjarne (2000).
+The C++ Programming Language
+(Special
+ed.). Addison-Wesley. p.
+46.
+ISBN
+0-201-70073-5
+.
+↑
+Stroustrup, Bjarne.
+"Open issues for The C++ Programming Language (3rd Edition)"
+.
+Archived
+from the original on 5 May 2014
+. Retrieved
+5 May
+2014
+.
+1
+2
+"Working Draft, Programming Languages — C++: Library introduction"
+.
+eel.is
+. §16.1 [library.general]
+. Retrieved
+9 June
+2026
+.
+↑
+"Working Draft, Programming Languages — C++: Headers"
+.
+eel.is
+. §16.4.2.3 [headers]
+. Retrieved
+9 June
+2026
+.
+↑
+"Working Draft, Programming Languages — C++: C++ library modules"
+.
+eel.is
+. §16.4.2.4 [std.modules]
+. Retrieved
+9 June
+2026
+.
+↑
+Kreft, Klaus; Langer, Angelika (November–December 1996).
+"Iterators in the Standard C++ Library"
+.
+C++ Report
+. Retrieved
+9 June
+2026
+.
+↑
+"Collected Papers of Alexander A. Stepanov"
+.
+stepanovpapers.com
+. C++ Standard Template Library
+. Retrieved
+9 June
+2026
+.
+↑
+"C++ Core Guidelines"
+.
+isocpp.github.io
+.
+Archived
+from the original on 16 February 2020
+. Retrieved
+9 February
+2020
+.
+↑
+"C++ Core Guidelines - FAQ.6: Have these guidelines been approved by the ISO C++ standards committee? Do they represent the consensus of the committee?"
+.
+isocpp.github.io
+. Retrieved
+16 April
+2026
+.
+Have these guidelines been approved by the ISO C++ standards committee? Do they represent the consensus of the committee? No. These guidelines are outside the standard. They are intended to serve the standard, and be maintained as current guidelines about how to use the current Standard C++ effectively. We aim to keep them in sync with the standard as that is evolved by the committee.
+↑
+"Bjarne Stroustrup announces C++ Core Guidelines: Standard C++"
+.
+isocpp.org
+.
+Archived
+from the original on 11 May 2020
+. Retrieved
+31 March
+2020
+.
+↑
+"Using the C++ Core Guidelines checkers"
+.
+Microsoft Learn
+.
+Archived
+from the original on 13 August 2021
+. Retrieved
+31 March
+2020
+.
+1
+2
+"microsoft/GSL"
+. 18 July 2021.
+Archived
+from the original on 18 July 2021
+. Retrieved
+18 July
+2021
+–
+via GitHub.
+↑
+"C++ ABI Summary"
+. 20 March 2001.
+Archived
+from the original on 10 July 2018
+. Retrieved
+30 May
+2006
+.
+↑
+"Bjarne Stroustrup's FAQ
+– Is C a subset of C++?"
+.
+Archived
+from the original on 6 February 2016
+. Retrieved
+5 May
+2014
+.
+↑
+"C9X – The New C Standard"
+.
+Archived
+from the original on 21 June 2018
+. Retrieved
+27 December
+2008
+.
+↑
+"C++0x Support in GCC"
+.
+Archived
+from the original on 21 July 2010
+. Retrieved
+12 October
+2010
+.
+↑
+"C++0x Core Language Features In VC10: The Table"
+.
+Archived
+from the original on 21 August 2010
+. Retrieved
+12 October
+2010
+.
+↑
+"Clang - C++98, C++11, and C++14 Status"
+. Clang.llvm.org. 12 May 2013.
+Archived
+from the original on 4 July 2013
+. Retrieved
+10 June
+2013
+.
+↑
+"Nested Functions - Using the GNU Compiler Collection (GCC)"
+.
+gcc.gnu.org
+. Retrieved
+6 November
+2026
+.
+↑
+Bokil, Milind A. (2021). "
+Writing Assembly Routines within C/C++ and Java Programs
+". ResearchGate. Retrieved 1 April 2025.
+↑
+De Vilhena, Paulo Emílio; Lahav, Ori; Vafeiadis, Viktor; Raad, Azalea (2024).
+"Extending the C/C++ Memory Model with Inline Assembly"
+.
+Proceedings of the ACM on Programming Languages
+.
+8
+:
+1081–
+1107.
+arXiv
+:
+2408.17208
+.
+doi
+:
+10.1145/3689749
+.
+↑
+cppreference.com contributors. "
+asm declaration
+".
+cppreference.com
+. Retrieved 1 April 2025.
+↑
+"Extended Asm (Using the GNU Compiler Collection)"
+.
+GCC Online Documentation
+. GNU Project
+. Retrieved
+1 April
+2025
+.
+↑
+Intel Corporation. "
+Inline Assembly
+".
+Intel® C++ Compiler Classic Developer Guide and Reference
+, Version 2021.9. Retrieved 1 April 2025.
+↑
+IBM. "
+Inline assembly statements (IBM extension)
+".
+IBM Documentation
+. Retrieved 1 April 2025.
+↑
+"Inline Assembler Overview"
+.
+Microsoft Learn
+. Microsoft
+. Retrieved
+1 April
+2025
+.
+↑
+"Interfacing C and C++ With Assembly Language"
+.
+Texas Instruments
+. Texas Instruments Incorporated. 23 February 2025
+. Retrieved
+1 April
+2025
+.
+↑
+"C++ to ASM linkage in GCC"
+.
+OSDev Wiki
+. Retrieved
+1 April
+2025
+.
+Further reading
+Abrahams, David
+; Gurtovoy, Aleksey (2005).
+C++ Template Metaprogramming: Concepts, Tools, and Techniques from Boost and Beyond
+. Addison-Wesley.
+ISBN
+0-321-22725-5
+.
+Alexandrescu, Andrei
+(2001).
+Modern C++ Design: Generic Programming and Design Patterns Applied
+. Addison-Wesley.
+ISBN
+0-201-70431-5
+.
+Alexandrescu, Andrei
+;
+Sutter, Herb
+(2004).
+C++ Design and Coding Standards: Rules and Guidelines for Writing Programs
+. Addison-Wesley.
+ISBN
+0-321-11358-6
+.
+Becker, Pete
+(2006).
+The C++ Standard Library Extensions
+: A Tutorial and Reference
+. Addison-Wesley.
+ISBN
+0-321-41299-0
+.
+Brokken, Frank (2026) [Original year of publication: 1994].
+C++ Annotations
+.
+ISBN
+978-90-367-0470-0
+.
+Coplien, James O.
+(1994) [reprinted with corrections, original year of publication 1992].
+Advanced C++: Programming Styles and Idioms
+. Addison-Wesley.
+ISBN
+0-201-54855-0
+.
+Dewhurst, Stephen C. (2005).
+C++ Common Knowledge: Essential Intermediate Programming
+. Addison-Wesley.
+ISBN
+0-321-32192-8
+.
+Information Technology Industry Council
+(15 October 2003).
+Programming languages
+– C++
+(Second
+ed.). Geneva: ISO/IEC. 14882:2003(E).
+Josuttis, Nicolai M. (2012).
+The C++ Standard Library, A Tutorial and Reference
+(Second
+ed.). Addison-Wesley.
+ISBN
+978-0-321-62321-8
+.
+Koenig, Andrew
+; Moo, Barbara E. (2000).
+Accelerated C++ – Practical Programming by Example
+. Addison-Wesley.
+ISBN
+0-201-70353-X
+.
+Lippman, Stanley B.
+; Lajoie, Josée; Moo, Barbara E. (2011).
+C++ Primer
+(Fifth
+ed.). Addison-Wesley.
+ISBN
+978-0-321-71411-4
+.
+Lippman, Stanley B. (1996).
+Inside the C++ Object Model
+. Addison-Wesley.
+ISBN
+0-201-83454-5
+.
+Meyers, Scott
+(2005).
+Effective C++
+(Third
+ed.). Addison-Wesley.
+ISBN
+0-321-33487-6
+.
+Stroustrup, Bjarne
+(2013).
+The C++ Programming Language
+(Fourth
+ed.). Addison-Wesley.
+ISBN
+978-0-321-56384-2
+.
+Stroustrup, Bjarne
+(1994).
+The Design and Evolution of C++
+. Addison-Wesley.
+ISBN
+0-201-54330-3
+.
+Stroustrup, Bjarne
+(2014).
+Programming: Principles and Practice Using C++
+(Second
+ed.). Addison-Wesley.
+ISBN
+978-0-321-99278-9
+.
+Sutter, Herb
+(2001).
+More Exceptional C++: 40 New Engineering Puzzles, Programming Problems, and Solutions
+. Addison-Wesley.
+ISBN
+0-201-70434-X
+.
+Sutter, Herb
+(2004).
+Exceptional C++ Style
+. Addison-Wesley.
+ISBN
+0-201-76042-8
+.
+Vandevoorde, David; Josuttis, Nicolai M. (2003).
+C++ Templates: The complete Guide
+. Addison-Wesley.
+ISBN
+0-201-73484-2
+.
+External links
+JTC1/SC22/WG21
+– the ISO/IEC C++ Standard Working Group
+Standard C++ Foundation
+– a non-profit organization that promotes the use and understanding of standard C++.
+Bjarne Stroustrup
+is a director of the organization.
+C++ Keywords
+C++ Expressions
+C++ Operator Precedence
+C++
+at Wikipedia's
+sister projects
+:
+Media
+from Commons
+Quotations
+from Wikiquote
+Textbooks
+from Wikibooks
+Resources
+from Wikiversity
+v
+t
+e
+C++
+C++
+Outline
+C with Classes
+C++98
+C++03
+C++11
+C++14
+C++17
+C++20
+C++23
+C++26
+C++29
+Libraries
+Features
+C++ syntax
+Classes
+Compile-time programming
+Concepts
+Special member functions
+Exception handling
+(
+Exception safety
+)
+Function overloading
+Modules
+Move semantics
+new
+and
+delete
+Operator overloading
+Operators
+Preprocessor
+References
+Reflection
+Templates
+Virtual functions
+Placement syntax
+Standard Library
+Algorithms
+Allocators
+Execution control
+Functional wrappers
+I/O
+Ranges
+Strings
+Sequence containers
+Ordered associative containers
+Unordered associative containers
+Ideas
+As-if rule
+Barton–Nackman trick
+Copy elision
+Curiously recurring template pattern
+Most vexing parse
+Object slicing
+One Definition Rule
+Resource acquisition is initialization
+Rule of five
+Special member functions
+Substitution failure is not an error
+Template metaprogramming
+Compilers
+Comparison of C++ compilers
+Borland C++
+Borland Turbo C++
+C++Builder
+Clang
+Comeau C/C++
+GCC
+IAR Embedded Workbench
+Intel C++ Compiler
+Oracle Solaris Studio
+Visual C++ (MSVC)
+Watcom C/C++
+IDEs
+Comparison of C IDEs
+Anjuta
+CLion
+Code::Blocks
+CodeLite
+Dev-C++
+Eclipse
+Geany
+NetBeans
+KDevelop
+Qt Creator
+Visual Studio
+Superset languages
+Objective-C++
+C++/CLI
+C++/CX
+Ch
+SYCL
+Dialects
+Embedded C++
+Relative to
+other languages
+Comparison of programming languages
+Comparison of Java and C++
+Compatibility of C and C++
+People
+David Abrahams
+Andrei Alexandrescu
+Pete Becker
+Rick Mascitti
+Scott Meyers
+Alexander Stepanov
+Bjarne Stroustrup
+Herb Sutter
+Category
+v
+t
+e
+Programming languages
+Comparison
+Timeline
+History
+Ada
+ALGOL
+Simula
+APL
+Assembly
+BASIC
+Visual Basic
+classic
+.NET
+C
+C++
+C#
+COBOL
+Erlang
+Elixir
+Forth
+Fortran
+Go
+Haskell
+Java
+JavaScript
+Julia
+Kotlin
+Lisp
+Lua
+MATLAB
+ML
+Caml
+OCaml
+Standard ML
+Pascal
+Object Pascal
+Perl
+Raku
+PHP
+Prolog
+Python
+R
+Ruby
+Rust
+SAS
+Scratch
+Shell
+Smalltalk
+SQL
+Swift
+more...
+Lists:
+Alphabetical
+Categorical
+Generational
+Non-English-based
+Category
+v
+t
+e
+International Organization for Standardization
+(ISO) standards
+List of
+ISO standards
+–
+ISO romanizations
+–
+IEC standards
+1–9999
+1
+2
+3
+4
+6
+7
+9
+16
+17
+31
+-0
+-1
+-3
+-4
+-5
+-6
+-7
+-8
+-9
+-10
+-11
+-12
+-13
+68-1
+128
+216
+217
+226
+228
+233
+259
+261
+262
+302
+306
+361
+500
+518
+519
+639
+-1
+-2
+-3
+-5
+-6
+646
+668
+690
+732
+764
+838
+843
+898
+965
+999
+1000
+1004
+1007
+1073-1
+1073-2
+1155
+1413
+1538
+1539
+1629
+1745
+1989
+2014
+2015
+2022
+2033
+2047
+2108
+2145
+2146
+2240
+2281
+2533
+2709
+2711
+2720
+2788
+2848
+2852
+2921
+3029
+3103
+3166
+-1
+-2
+-3
+3297
+3307
+3601
+3602
+3864
+3901
+3950
+3977
+4031
+4157
+4165
+4217
+4909
+5127
+5218
+5426
+5427
+5428
+5725
+5775
+5776
+5800
+5807
+5964
+6160
+6166
+6344
+6346
+6373
+6385
+6425
+6429
+6438
+6522
+6523
+6709
+6862
+6943
+6983-1
+7001
+7002
+7010
+7027
+7064
+7098
+7185
+7200
+7498
+-1
+7637
+7736
+7810
+7811
+7812
+7813
+7816
+7942
+8000
+8093
+8178
+8217
+8373
+8485
+8571
+8583
+8601
+8613
+8632
+8651
+8652
+8691
+8802-5
+8805/8806
+8807
+8820-5
+8859
+-1
+-2
+-3
+-4
+-5
+-6
+-7
+-8
+-8-I
+-9
+-10
+-11
+-12
+-13
+-14
+-15
+-16
+8879
+9000/9001
+9036
+9075
+9126
+9141
+9227
+9241
+9293
+9314
+9362
+9407
+9496
+9506
+9529
+9564
+9592/9593
+9594
+9660
+9797-1
+9897
+9899
+9945
+9984
+9985
+9995
+10000–19999
+10006
+10007
+10116
+10118-3
+10160
+10161
+10165
+10179
+10206
+10218
+10279
+10303
+-11
+-21
+-22
+-28
+-238
+10367
+10383
+10514
+10585
+10589
+10628
+10646
+10664
+10746
+10861
+10957
+10962
+10967
+11073
+11170
+11172
+11179
+11404
+11544
+11756
+11783
+11784
+11785
+11801
+11889
+11898
+11940
+(
+-2
+)
+11941
+11941 (TR)
+11992
+12006
+12052
+12182
+12207
+12234-2
+12620
+12944
+13211
+-1
+-2
+13216
+13249
+13250
+13399
+13406-2
+13450
+13485
+13490
+13567
+13568
+13584
+13616
+13751
+13816
+13818
+13849
+14000
+14006
+14031
+14051
+14223
+14224
+14289
+14396
+14443
+14496
+-2
+-3
+-6
+-10
+-11
+-12
+-14
+-17
+-20
+14555
+14617
+14644
+14649
+14651
+14698
+14755
+14764
+14882
+14971
+15022
+15118
+15145
+15189
+15288
+15291
+15398
+15408
+15444
+-3
+-9
+15445
+15438
+15489
+15504
+15511
+15686
+15693
+15706
+-2
+15707
+15851
+15852
+15897
+15919
+15924
+15926
+15926 WIP
+15930
+15938
+16023
+16262
+16355-1
+16485
+16610
+16612-2
+16750
+16949 (TS)
+17024
+17025
+17100
+17203
+17369
+17442
+17506
+17799
+17800
+18004
+18014
+18181
+18245
+18629
+18760
+18916
+19005
+19011
+19092
+-1
+-2
+19114
+19115
+19125
+19136
+19407
+19439
+19500
+19501
+19502
+19503
+19505
+19506
+19507
+19508
+19509
+19510
+19600
+19650
+19752
+19757
+19770
+19775-1
+19794-5
+19831
+20000–29999
+20000
+20022
+20121
+20252
+20400
+20802
+20830
+21000
+21001
+21047
+21122
+21482
+21500
+21778
+21827
+22000
+22275
+22300
+22301
+22315
+22319
+22322
+22380
+22381
+22382
+22392
+22395
+22396
+22537
+23000
+23003
+23008
+23009
+23090-3
+23092
+23094-1
+23094-2
+23270
+23271
+23360
+23634
+23941
+24517
+24613
+24617
+24707
+24728
+25178
+25436
+25964
+26000
+26262
+26300
+26324
+27000 series
+27000
+27001
+27002
+27003
+27004
+27005
+27006
+27007
+27017
+27018
+27019
+27040
+27729
+28000
+29110
+29119
+29148
+29199-2
+29500
+30000+
+30170
+31000
+31010
+32000
+33001
+37001
+37120
+38500
+39001
+39075
+40230
+40240
+40250
+40260
+40314
+40500
+42010
+45001
+50001
+55000
+56000
+80000
+Category
+v
+t
+e
+IEC standards
+IEC
+60027
+60034
+60038
+60062
+60063
+60068
+60079
+60112
+60228
+60269
+60297
+60309
+60320
+60364
+60446
+60559
+60601
+60870
+60870-5
+60870-6
+60906-1
+60908
+60929
+60958
+60980-344
+61030
+61131
+61131-3
+61131-9
+61158
+61162
+61334
+61360
+61400
+61499
+61508
+61511
+IEC 61691-1-1
+61784
+61850
+61851
+61883
+61960
+61968
+61970
+62014-4
+62026
+62056
+62061
+62196
+62262
+62264
+62304
+62325
+62351
+62365
+62366
+62379
+62386
+62455
+62680
+62682
+62700
+63110
+63119
+63382
+ISO/IEC
+646
+1539
+1989
+2022
+4909
+5218
+6373
+6429
+6522
+6523
+7185
+7810
+7811
+7812
+7813
+7816
+7942
+8613
+8632
+8652
+8859
+9075
+9126
+9293
+9496
+9529
+9592
+9593
+9899
+9945
+9995
+10021
+10116
+10165
+10179
+10279
+10514
+10646
+10967
+11172
+11179
+11404
+11544
+11756
+11801
+12207
+13211
+13249
+13250
+13346
+13522-5
+13568
+13751
+13816
+13818
+14443
+14496
+14651
+14882
+15145
+15288
+15291
+15408
+15444
+15445
+15504
+15511
+15693
+15851
+15852
+15897
+15938
+16262
+16485
+17024
+17025
+18004
+18014
+18181
+19752
+19757
+19770
+19788
+20000
+20802
+21000
+21827
+22275
+22537
+23000
+23003
+23008
+23270
+23360
+24707
+24727
+24744
+24752
+25436
+26300
+27000
+27000 family
+27002
+27040
+29110
+29119
+30170
+33001
+38500
+39075
+42010
+80000
+81346
+81355
+Related
+International Electrotechnical Commission
+Authority control databases
+International
+GND
+National
+United States
+France
+BnF data
+Czech Republic
+Spain
+Israel
+Other
+IdRef
+Yale LUX
+Retrieved from "
+https://en.wikipedia.org/w/index.php?title=C%2B%2B&oldid=1392362205
+"
