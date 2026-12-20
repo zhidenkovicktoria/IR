@@ -1,51 +1,25 @@
 #!/bin/bash
-# Скрипт сборки и автотестов для лабораторных работ
-# Запуск из корня репозитория: bash run_tests.sh
-
+# Автотесты: Python-обвязка + C++ ядро
 set -e
-echo "========== АВТОТЕСТЫ ЛАБОРАТОРНЫХ РАБОТ =========="
-echo ""
+echo "========== АВТОТЕСТЫ =========="
 
-echo "=== ЛР1: Извлечение текста ==="
-cd lab1
-python3 extract_text.py
-echo "ЛР1: OK"
+echo "=== ЛР1 (Python, обвязка) ==="
+cd lab1 && python3 extract_text.py >/dev/null && echo "OK" && cd ..
+
+echo "=== ЛР4 стемминг (C++) ==="
+cd lab4_cpp
+c++ -std=c++17 -O2 -o /tmp/stem stem.cpp
+/tmp/stem ../lab1/extracted/wiki_python.txt | head -5
+echo "OK (stem_tests.html создан)"
 cd ..
 
-echo ""
-echo "=== ЛР3: Токенизация ==="
-cd lab3
-python3 tokenizer.py ../lab1/extracted/ | tail -8
-echo "ЛР3: OK"
+echo "=== C++ ядро: индекс + поиск ==="
+cd cpp_core
+g++ -std=c++17 -Iinclude -o /tmp/indexer src/index.cpp src/tokenizer.cpp src/indexer_main.cpp
+g++ -std=c++17 -Iinclude -o /tmp/searcher src/index.cpp src/tokenizer.cpp src/search_main.cpp
+/tmp/indexer ../lab1/extracted /tmp/test_idx.bin
+echo -e "python\n(python || java)" | /tmp/searcher /tmp/test_idx.bin | head -15
+echo "OK"
 cd ..
 
-echo ""
-echo "=== ЛР4: Стемминг ==="
-cd lab4
-python3 stemmer.py ../lab1/extracted/ | head -8
-echo "ЛР4: OK"
-cd ..
-
-echo ""
-echo "=== ЛР5: Закон Ципфа ==="
-cd lab5
-python3 zipf.py ../lab1/extracted/ | head -6
-echo "ЛР5: OK (график zipf_plot.png)"
-cd ..
-
-echo ""
-echo "=== ЛР6: Булев индекс ==="
-cd lab6
-python3 indexer.py ../lab1/extracted/ index.bin
-echo "ЛР6: OK"
-cd ..
-
-echo ""
-echo "=== ЛР7: Булев поиск (тест запросов) ==="
-cd lab7
-echo -e "python\npython && язык\n!habr" | python3 search.py ../lab6/index.bin 2>&1 | head -30
-echo "ЛР7: OK"
-cd ..
-
-echo ""
 echo "========== ВСЕ ТЕСТЫ ПРОЙДЕНЫ =========="
