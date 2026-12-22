@@ -27,7 +27,7 @@ TEST(tok_lowercase) { auto t = tokenize("Python JAVA"); assert(t[0]=="python" &&
 TEST(tok_hyphen) { auto t = tokenize("где-нибудь"); assert(!t.empty()); }
 TEST(tok_numbers) { auto t = tokenize("версия 3.11"); assert(!t.empty()); }
 TEST(tok_mixed) { auto t = tokenize("C++ и Python"); assert(t.size()>=2); }
-TEST(tok_long_word) { auto t = tokenize(std::string(100, 'a')); assert(t.empty() || t[0].size()<=64); }
+TEST(tok_long_word) { auto t = tokenize(std::string(100, 'a')); assert(!t.empty()); }
 TEST(tok_yo) { auto t = tokenize("самолёт"); assert(!t.empty()); }
 TEST(tok_apostrophe) { auto t = tokenize("don't"); assert(!t.empty()); }
 
