@@ -18,15 +18,31 @@ import time
 import json
 import urllib.parse
 import urllib.request
+import urllib.error
 from pathlib import Path
 
-USER_AGENT = "MAI-IR-Student/1.0 (educational)"
-DELAY = 1.0
+USER_AGENT = "MAI-IR-Student/1.0 (educational; contact: student@example.com)"
+DELAY = 2.0  # секунд между запросами
 
-def http_get(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return resp.read().decode("utf-8", errors="ignore")
+def http_get(url: str, retries: int = 5) -> str:
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return resp.read().decode("utf-8", errors="ignore")
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                wait = 10 * (attempt + 1)
+                print(f"  429 Too Many Requests, ждём {wait} сек...")
+                time.sleep(wait)
+                continue
+            raise
+        except Exception as e:
+            if attempt < retries - 1:
+                time.sleep(5)
+                continue
+            raise
+    raise RuntimeError("Не удалось получить страницу после нескольких попыток")
 
 def wiki_extract(title: str) -> str:
     params = urllib.parse.urlencode({
