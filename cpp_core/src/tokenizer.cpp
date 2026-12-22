@@ -4,19 +4,32 @@
 #include <cstring>
 
 static bool is_token_char(unsigned char c) {
-    return std::isalnum(c) || c == '-' || c == '\'';
+    // ASCII alnum, hyphen, apostrophe, or UTF-8 continuation / Cyrillic lead
+    if (std::isalnum(c) || c == '-' || c == '\'') return true;
+    if (c >= 0xC0) return true;  // UTF-8 multibyte (кириллица и др.)
+    return false;
 }
 
 std::vector<std::string> tokenize(const std::string& text) {
     std::vector<std::string> tokens;
     std::string cur;
-    for (unsigned char c : text) {
-        char lower = std::tolower(c);
-        if (is_token_char(lower)) {
-            cur.push_back(lower);
+    for (size_t i = 0; i < text.size(); ) {
+        unsigned char c = text[i];
+        if (c < 0x80) {
+            char lower = std::tolower(c);
+            if (std::isalnum(lower) || lower == '-' || lower == '\'') {
+                cur.push_back(lower);
+            } else {
+                if (cur.size() >= 2) tokens.push_back(cur);
+                cur.clear();
+            }
+            i++;
         } else {
-            if (cur.size() >= 2) tokens.push_back(cur);
-            cur.clear();
+            // UTF-8 sequence — считаем частью токена (кириллица)
+            cur.push_back(c);
+            if ((c & 0xE0) == 0xC0 && i+1 < text.size()) { cur.push_back(text[++i]); }
+            else if ((c & 0xF0) == 0xE0 && i+2 < text.size()) { cur.push_back(text[++i]); cur.push_back(text[++i]); }
+            i++;
         }
     }
     if (cur.size() >= 2) tokens.push_back(cur);

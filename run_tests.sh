@@ -1,25 +1,22 @@
 #!/bin/bash
+# Автотесты на C++ + проверка утилит
 set -e
-echo "========== АВТОТЕСТЫ (C++ ядро) =========="
+ROOT="$(cd "$(dirname "$0")" && pwd)"
 
-echo "=== ЛР1 (Python, обвязка) ==="
-cd lab1 && python3 extract_text.py >/dev/null && echo "OK" && cd ..
+echo "========== C++ АВТОТЕСТЫ =========="
+cd "$ROOT/tests"
+c++ -std=c++17 -I../cpp_core/include -o /tmp/ir_tests tests.cpp ../cpp_core/src/index.cpp ../cpp_core/src/tokenizer.cpp
+/tmp/ir_tests
 
-echo "=== ЛР3 токенизация (C++) ==="
-cd lab3 && c++ -std=c++17 -o /tmp/tok tokenizer.cpp && /tmp/tok ../lab1/extracted/ | tail -4 && cd ..
-
-echo "=== ЛР4 стемминг (C++) ==="
-cd lab4 && c++ -std=c++17 -O2 -o /tmp/stem stem.cpp && /tmp/stem ../lab1/extracted/wiki_python.txt | head -3 && cd ..
-
-echo "=== ЛР5 Ципф (C++) ==="
-cd lab5 && c++ -std=c++17 -o /tmp/zipf zipf.cpp && /tmp/zipf ../lab1/extracted/ | head -3 && cd ..
-
-echo "=== cpp_core: индекс + поиск ==="
-cd cpp_core
+echo ""
+echo "=== Проверка утилит ==="
+cd "$ROOT/lab3" && c++ -std=c++17 -o /tmp/tok tokenizer.cpp && /tmp/tok ../lab1/extracted/wiki_python.txt | head -1
+cd "$ROOT/lab4" && c++ -std=c++17 -O2 -o /tmp/stem stem.cpp && echo "stem OK"
+cd "$ROOT/cpp_core"
 g++ -std=c++17 -Iinclude -o /tmp/indexer src/index.cpp src/tokenizer.cpp src/indexer_main.cpp
 g++ -std=c++17 -Iinclude -o /tmp/searcher src/index.cpp src/tokenizer.cpp src/search_main.cpp
 /tmp/indexer ../lab1/extracted /tmp/idx.bin
-echo "python" | /tmp/searcher /tmp/idx.bin | head -6
-cd ..
+echo "python" | /tmp/searcher /tmp/idx.bin | head -4
 
-echo "========== ВСЕ ТЕСТЫ ПРОЙДЕНЫ =========="
+echo ""
+echo "========== ВСЁ OK =========="

@@ -41,10 +41,12 @@ echo "python" | ./searcher index.bin
 cd lab7 && python3 web.py ../cpp_core/searcher ../cpp_core/index.bin
 ```
 
-## Автотесты
+## Автотесты (C++)
 
 ```bash
 bash run_tests.sh
+# или напрямую:
+cd tests && c++ -std=c++17 -I../cpp_core/include -o tests tests.cpp ../cpp_core/src/*.cpp && ./tests
 ```
 
 ## Отчёт
