@@ -113,32 +113,11 @@ def main():
 
     half = total // 2
     print(f"Цель: {total} документов ({half} Википедия + {half} Habr)")
+    print("Сначала Habr (Википедия сейчас часто даёт 429)...")
 
-    # Wikipedia
-    print("Википедия...")
-    wiki_titles = wiki_random(half + 100)
-    wiki_count = 0
-    for title in wiki_titles:
-        if wiki_count >= half:
-            break
-        key = f"wiki:{title}"
-        if key in done:
-            continue
-        text = wiki_extract(title)
-        if len(text) < 800:
-            continue
-        safe = "".join(c if c.isalnum() or c in " _-" else "_" for c in title)[:60]
-        (out / f"wiki_{safe}.txt").write_text(text, encoding="utf-8")
-        done.add(key)
-        wiki_count += 1
-        if wiki_count % 20 == 0:
-            print(f"  wiki: {wiki_count}")
-            progress.write_text(json.dumps(list(done), ensure_ascii=False), encoding="utf-8")
-        time.sleep(DELAY)
-
-    # Habr
+    # Habr сначала
     print("Habr...")
-    habr_urls = habr_articles(half + 50)
+    habr_urls = habr_articles(half + 100)
     habr_count = 0
     for url in habr_urls:
         if habr_count >= half:
@@ -157,6 +136,28 @@ def main():
             print(f"  habr: {habr_count}")
             progress.write_text(json.dumps(list(done), ensure_ascii=False), encoding="utf-8")
         time.sleep(DELAY)
+
+    # Wikipedia — с большей паузой
+    print("Википедия (медленнее, из-за ограничений)...")
+    wiki_titles = wiki_random(half + 100)
+    wiki_count = 0
+    for title in wiki_titles:
+        if wiki_count >= half:
+            break
+        key = f"wiki:{title}"
+        if key in done:
+            continue
+        text = wiki_extract(title)
+        if len(text) < 800:
+            continue
+        safe = "".join(c if c.isalnum() or c in " _-" else "_" for c in title)[:60]
+        (out / f"wiki_{safe}.txt").write_text(text, encoding="utf-8")
+        done.add(key)
+        wiki_count += 1
+        if wiki_count % 20 == 0:
+            print(f"  wiki: {wiki_count}")
+            progress.write_text(json.dumps(list(done), ensure_ascii=False), encoding="utf-8")
+        time.sleep(max(DELAY, 1.5))  # минимум 1.5 сек для Википедии
 
     progress.write_text(json.dumps(list(done), ensure_ascii=False), encoding="utf-8")
     print(f"Готово. Википедия: {wiki_count}, Habr: {habr_count}")
