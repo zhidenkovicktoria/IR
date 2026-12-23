@@ -21,8 +21,8 @@ import urllib.request
 import urllib.error
 from pathlib import Path
 
-USER_AGENT = "MAI-IR-Student/1.0 (educational; contact: student@example.com)"
-DELAY = 2.0  # секунд между запросами
+USER_AGENT = "MAI-IR-Student/1.0 (educational)"
+DELAY = 0.3  # секунд между запросами (было 2.0)
 
 def http_get(url: str, retries: int = 5) -> str:
     for attempt in range(retries):
@@ -32,8 +32,8 @@ def http_get(url: str, retries: int = 5) -> str:
                 return resp.read().decode("utf-8", errors="ignore")
         except urllib.error.HTTPError as e:
             if e.code == 429:
-                wait = 10 * (attempt + 1)
-                print(f"  429 Too Many Requests, ждём {wait} сек...")
+                wait = 5 * (attempt + 1)
+                print(f"  429, ждём {wait} сек...")
                 time.sleep(wait)
                 continue
             raise
