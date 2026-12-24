@@ -33,8 +33,6 @@ struct Index {
     TermEntry* inverted;
     size_t inverted_count;
     size_t inverted_cap;
-    uint32_t* hash;      // только на время построения, не пишется в файл
-    size_t hash_cap;
 };
 
 // Функции работы со строками и массивами

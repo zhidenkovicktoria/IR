@@ -70,8 +70,6 @@ void index_init(Index* idx) {
     idx->inverted = nullptr;
     idx->inverted_count = 0;
     idx->inverted_cap = 0;
-    idx->hash = nullptr;
-    idx->hash_cap = 0;
 }
 
 void index_free(Index* idx) {
@@ -85,73 +83,32 @@ void index_free(Index* idx) {
         intarray_free(&idx->inverted[i].postings);
     }
     free(idx->inverted);
-    free(idx->hash);
     index_init(idx);
 }
 
-static uint32_t hash_str(const char* s) {
-    uint32_t h = 2166136261u;
-    for (const unsigned char* p = (const unsigned char*)s; *p; ++p) {
-        h ^= *p;
-        h *= 16777619u;
-    }
-    return h;
-}
-
-static void hash_rebuild(Index* idx, size_t new_cap) {
-    uint32_t* h = (uint32_t*)malloc(new_cap * sizeof(uint32_t));
-    for (size_t i = 0; i < new_cap; i++) h[i] = UINT32_MAX;
-    uint32_t mask = (uint32_t)new_cap - 1;
-    for (size_t i = 0; i < idx->inverted_count; i++) {
-        uint32_t slot = hash_str(idx->inverted[i].term.data) & mask;
-        while (h[slot] != UINT32_MAX) slot = (slot + 1) & mask;
-        h[slot] = (uint32_t)i;
-    }
-    free(idx->hash);
-    idx->hash = h;
-    idx->hash_cap = new_cap;
-}
-
-static int hash_find(Index* idx, const char* term) {
-    if (!idx->hash_cap) return -1;
-    uint32_t mask = (uint32_t)idx->hash_cap - 1;
-    uint32_t slot = hash_str(term) & mask;
-    while (idx->hash[slot] != UINT32_MAX) {
-        uint32_t id = idx->hash[slot];
-        if (strcmp(idx->inverted[id].term.data, term) == 0) return (int)id;
-        slot = (slot + 1) & mask;
-    }
-    return -1;
-}
-
 void index_add_term(Index* idx, const char* term, uint32_t doc_id) {
-    if (idx->hash_cap == 0 || (idx->inverted_count + 1) * 10 > idx->hash_cap * 7)
-        hash_rebuild(idx, idx->hash_cap ? idx->hash_cap * 2 : 1024);
-
-    int found = hash_find(idx, term);
-    if (found >= 0) {
-        IntArray* p = &idx->inverted[found].postings;
-        if (p->len && p->data[p->len - 1] == doc_id) return;
-        intarray_push(p, doc_id);
-        return;
+    // Линейный поиск (для малого числа термов; после sort будет бинарный)
+    for (size_t i = 0; i < idx->inverted_count; i++) {
+        if (strcmp(idx->inverted[i].term.data, term) == 0) {
+            // Проверяем, нет ли уже этого doc_id
+            for (size_t j = 0; j < idx->inverted[i].postings.len; j++) {
+                if (idx->inverted[i].postings.data[j] == doc_id) return;
+            }
+            intarray_push(&idx->inverted[i].postings, doc_id);
+            return;
+        }
     }
-
+    // Новый терм
     if (idx->inverted_count + 1 > idx->inverted_cap) {
         size_t new_cap = idx->inverted_cap ? idx->inverted_cap * 2 : 64;
         idx->inverted = (TermEntry*)realloc(idx->inverted, new_cap * sizeof(TermEntry));
         idx->inverted_cap = new_cap;
     }
-    uint32_t id = (uint32_t)idx->inverted_count++;
-    TermEntry* e = &idx->inverted[id];
+    TermEntry* e = &idx->inverted[idx->inverted_count++];
     string_init(&e->term);
     string_set(&e->term, term);
     intarray_init(&e->postings);
     intarray_push(&e->postings, doc_id);
-
-    uint32_t mask = (uint32_t)idx->hash_cap - 1;
-    uint32_t slot = hash_str(term) & mask;
-    while (idx->hash[slot] != UINT32_MAX) slot = (slot + 1) & mask;
-    idx->hash[slot] = id;
 }
 
 static int cmp_term(const void* a, const void* b) {
@@ -165,9 +122,6 @@ void index_sort(Index* idx) {
         qsort(idx->inverted, idx->inverted_count, sizeof(TermEntry), cmp_term);
     for (size_t i = 0; i < idx->inverted_count; i++)
         intarray_sort(&idx->inverted[i].postings);
-    free(idx->hash);
-    idx->hash = nullptr;
-    idx->hash_cap = 0;
 }
 
 int index_find_term(const Index* idx, const char* term) {
