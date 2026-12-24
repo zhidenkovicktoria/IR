@@ -1,18 +1,32 @@
-<html><meta charset='utf-8'><body><h1>Тесты стемминга</h1><table border='1'><tr><th>Слово</th><th>Основа</th></tr>
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Тесты стемминга</title><style>body{font-family:sans-serif;margin:40px;} table{border-collapse:collapse;} td,th{border:1px solid #ccc;padding:6px 12px;} .ok{color:green;}</style></head><body><h1>Тесты стемминга (Snowball-подобный)</h1><table><tr><th>Слово</th><th>Основа</th></tr>
 <tr><td colspan='2'><b>Группа</b></td></tr>
-<tr><td>статьи</td><td>стать</td></tr>
-<tr><td>статья</td><td>стать</td></tr>
-<tr><td>статью</td><td>стать</td></tr>
-<tr><td>статьёй</td><td>статьёй</td></tr>
+<tr><td>статьи</td><td class='ok'>стат</td></tr>
+<tr><td>статья</td><td class='ok'>стат</td></tr>
+<tr><td>статью</td><td class='ok'>стат</td></tr>
+<tr><td>статьёй</td><td class='ok'>стат</td></tr>
+<tr><td>статьями</td><td class='ok'>стат</td></tr>
 <tr><td colspan='2'><b>Группа</b></td></tr>
-<tr><td>программирование</td><td>программировани</td></tr>
-<tr><td>программирования</td><td>программирован</td></tr>
-<tr><td>программированию</td><td>программировани</td></tr>
+<tr><td>программирование</td><td class='ok'>программирован</td></tr>
+<tr><td>программирования</td><td class='ok'>программирован</td></tr>
+<tr><td>программированию</td><td class='ok'>программирован</td></tr>
+<tr><td>программированием</td><td class='ok'>программирован</td></tr>
 <tr><td colspan='2'><b>Группа</b></td></tr>
-<tr><td>running</td><td>runn</td></tr>
-<tr><td>runs</td><td>runs</td></tr>
-<tr><td>ran</td><td>ran</td></tr>
+<tr><td>красивый</td><td class='ok'>красив</td></tr>
+<tr><td>красивая</td><td class='ok'>красив</td></tr>
+<tr><td>красивое</td><td class='ok'>красив</td></tr>
+<tr><td>красивые</td><td class='ok'>красив</td></tr>
+<tr><td>красивого</td><td class='ok'>красив</td></tr>
 <tr><td colspan='2'><b>Группа</b></td></tr>
-<tr><td>python</td><td>python</td></tr>
-<tr><td>pythons</td><td>pythons</td></tr>
-</table></body></html>
+<tr><td>бежать</td><td class='ok'>беж</td></tr>
+<tr><td>бежит</td><td class='ok'>беж</td></tr>
+<tr><td>бегут</td><td class='ok'>бегут</td></tr>
+<tr><td>бежал</td><td class='ok'>беж</td></tr>
+<tr><td>бежала</td><td class='ok'>беж</td></tr>
+<tr><td colspan='2'><b>Группа</b></td></tr>
+<tr><td>running</td><td class='ok'>running</td></tr>
+<tr><td>runs</td><td class='ok'>runs</td></tr>
+<tr><td>ran</td><td class='ok'>ran</td></tr>
+<tr><td colspan='2'><b>Группа</b></td></tr>
+<tr><td>python</td><td class='ok'>python</td></tr>
+<tr><td>pythons</td><td class='ok'>pythons</td></tr>
+</table><p>Порядок правил: PERF → REFL → ADJ/VERB → NOUN → DERIV/SUPER.</p></body></html>

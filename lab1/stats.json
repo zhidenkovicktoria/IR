@@ -1,17 +1,17 @@
 {
   "raw_sizes": {
     "habr2.html": 138671,
-    "habr_sample.html": 120507,
-    "ru_cpp.html": 819944,
     "ru_java.html": 569736,
-    "wiki_python.html": 1134840
+    "wiki_python.html": 1134840,
+    "habr_sample.html": 120507,
+    "ru_cpp.html": 819944
   },
   "extracted_sizes": {
     "habr2.html": 4381,
-    "habr_sample.html": 4966,
-    "ru_cpp.html": 162622,
     "ru_java.html": 80359,
-    "wiki_python.html": 168077
+    "wiki_python.html": 168077,
+    "habr_sample.html": 4966,
+    "ru_cpp.html": 162622
   },
   "documents": [
     {
@@ -19,18 +19,6 @@
       "raw_bytes": 138671,
       "extracted_bytes": 4381,
       "title": "X5 Data Science meetup #3 / Хабр"
-    },
-    {
-      "filename": "habr_sample.html",
-      "raw_bytes": 120507,
-      "extracted_bytes": 4966,
-      "title": "Представлено открытое приложение OFGB (Oh Frick Go Back) для отключения рекламы в Windows 11 / Хабр"
-    },
-    {
-      "filename": "ru_cpp.html",
-      "raw_bytes": 819944,
-      "extracted_bytes": 162622,
-      "title": "C++ — Википедия"
     },
     {
       "filename": "ru_java.html",
@@ -43,6 +31,18 @@
       "raw_bytes": 1134840,
       "extracted_bytes": 168077,
       "title": "Python — Википедия"
+    },
+    {
+      "filename": "habr_sample.html",
+      "raw_bytes": 120507,
+      "extracted_bytes": 4966,
+      "title": "Представлено открытое приложение OFGB (Oh Frick Go Back) для отключения рекламы в Windows 11 / Хабр"
+    },
+    {
+      "filename": "ru_cpp.html",
+      "raw_bytes": 819944,
+      "extracted_bytes": 162622,
+      "title": "C++ — Википедия"
     }
   ]
 }

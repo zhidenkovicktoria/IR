@@ -16,62 +16,74 @@
 | `lab5/`     | №5           | Закон Ципфа (C++) |
 | `cpp_core/` | №6–7         | Инвертированный индекс и булев поиск (C++) |
 | `lab7/`     | №7           | Веб-интерфейс к поиску |
-| `tests/`    | —            | Автотесты на C++ |
+| `tests/`    | —            | Автотесты (общие и отдельные на каждую ЛР) |
 
 ## Корпус документов
 
-- **Википедия**: 35 000 статей (из официального дампа, тематика — география/история по категориям).
-- **Habr**: несколько тысяч статей (второй источник).
+Корпус **уникальный**, из **двух источников**:
+- Русская Википедия (дамп + API, тематические категории)
+- Habr.com
 
-Файлы лежат в `lab1/corpus/` и `lab1/corpus_habr/`.
+Для получения полного корпуса (≥30 000 документов) используйте скрипты в `lab1/`:
+
+```bash
+cd lab1
+# Скачать часть дампа Википедии
+python3 fetch_dump.py --part 4
+# Извлечь ~35 000 статей
+python3 dump_corpus.py --limit 35000
+# Второй источник
+python3 download_habr.py corpus_habr 3000
+```
+
+Для быстрой проверки используются примеры в `lab1/samples/` и `lab1/extracted/`.
 
 ## Быстрый запуск всех компонентов
 
-```bash
-# 1. Корпус уже скачан. Извлечение текста (если нужно):
-cd lab1
-python3 extract_text.py
-
-# 2. Токенизация
-cd ../lab3
-g++ -std=c++17 -o tokenizer tokenizer.cpp
-./tokenizer ../lab1/corpus/
-
-# 3. Стемминг
-cd ../lab4
-g++ -std=c++17 -O2 -o stem stem.cpp
-./stem
-
-# 4. Закон Ципфа
-cd ../lab5
-g++ -std=c++17 -o zipf zipf.cpp
-./zipf ../lab1/corpus/
-
-# 5. Индекс + поиск
-cd ../cpp_core
-g++ -std=c++17 -Iinclude -o indexer src/index.cpp src/tokenizer.cpp src/indexer_main.cpp
-g++ -std=c++17 -Iinclude -o searcher src/index.cpp src/tokenizer.cpp src/search_main.cpp
-./indexer ../lab1/corpus index.bin
-echo "москва" | ./searcher index.bin
-
-# 6. Веб-интерфейс
-cd ../lab7
-python3 web.py ../cpp_core/searcher ../cpp_core/index.bin
-```
+См. `RUN.md`.
 
 ## Автотесты
 
+Все тесты сразу:
 ```bash
 bash run_tests.sh
+```
+
+Отдельные тесты на каждую лабораторную (можно запускать независимо):
+```bash
+bash tests/per_lab/lab1_test.sh
+bash tests/per_lab/lab2_test.sh
+bash tests/per_lab/lab3_test.sh
+bash tests/per_lab/lab4_test.sh
+bash tests/per_lab/lab5_test.sh
+bash tests/per_lab/lab6_7_test.sh
+```
+
+Юнит-тесты C++ (токенизация, стемминг, индекс):
+```bash
+bash tests/run_unit_tests.sh
 ```
 
 ## Отчёты
 
 PDF-отчёты по каждой лабораторной лежат в соответствующих папках (`labN/report.pdf`).
+Полный отчёт также в корне: `Отчет_ИП_Жиденко.pdf`.
 
 ## Требования к запуску
 
 - Linux / WSL
 - g++ (C++17)
 - Python 3.8+
-- Для лабораторной №2: MongoDB
+- Для лабораторной №2: MongoDB (см. `lab2/MONGODB.md`)
+- Для веб-интерфейса: `pip install flask`
+
+## Соответствие требованиям
+
+- Основные компоненты (индекс, поиск) на C++ без STL-контейнеров для структур индекса (кастомные String/IntArray + malloc).
+- Токенизация и обвязка — с допустимым STL / Python.
+- MongoDB для робота.
+- Бинарный расширяемый формат индекса (`BIDX`).
+- Прямой + обратный индекс.
+- Булев поиск с `&&`, `||`, `!`, скобками, пробелом как AND.
+- Веб-сервис + CLI-утилита.
+- UTF-8.
