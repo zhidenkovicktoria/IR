@@ -24,7 +24,7 @@ static void build_from_dir(Index* idx, const char* dirpath) {
     DIR* d = opendir(dirpath);
     if (!d) { perror("opendir"); return; }
     struct dirent* ent;
-    uint32_t doc_id = 0;
+    uint32_t doc_id = (uint32_t)idx->forward_count;
     while ((ent = readdir(d))) {
         if (ent->d_name[0] == '.') continue;
         char path[1024];
@@ -100,13 +100,14 @@ static void write_index(const Index* idx, const char* outpath) {
 
 int main(int argc, char** argv) {
     if (argc < 3) {
-        fprintf(stderr, "Использование: %s <директория_txt> <index.bin>\n", argv[0]);
+        fprintf(stderr, "Использование: %s <директория_txt> [ещё_директории...] <index.bin>\n", argv[0]);
         return 1;
     }
     Index idx;
     index_init(&idx);
-    build_from_dir(&idx, argv[1]);
-    write_index(&idx, argv[2]);
+    for (int i = 1; i < argc - 1; i++)
+        build_from_dir(&idx, argv[i]);
+    write_index(&idx, argv[argc - 1]);
     index_free(&idx);
     return 0;
 }
