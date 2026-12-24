@@ -127,19 +127,23 @@ struct Parser {
 
 static std::vector<std::string> tokenize_query(const std::string& q) {
     std::vector<std::string> toks;
-    std::string s = q;
-    for (char& c : s) if (c >= 'A' && c <= 'Z') c += 32;
-    // вставляем пробелы вокруг операторов
     std::string tmp;
-    for (size_t i = 0; i < s.size(); ) {
-        if (s.compare(i, 2, "&&") == 0) { tmp += " && "; i += 2; }
-        else if (s.compare(i, 2, "||") == 0) { tmp += " || "; i += 2; }
-        else if (s[i] == '!' || s[i] == '(' || s[i] == ')') { tmp += ' '; tmp += s[i]; tmp += ' '; i++; }
-        else { tmp += s[i++]; }
+    for (size_t i = 0; i < q.size(); ) {
+        if (q.compare(i, 2, "&&") == 0) { tmp += " && "; i += 2; }
+        else if (q.compare(i, 2, "||") == 0) { tmp += " || "; i += 2; }
+        else if (q[i] == '!' || q[i] == '(' || q[i] == ')') { tmp += ' '; tmp += q[i]; tmp += ' '; i++; }
+        else { tmp += q[i++]; }
     }
     std::istringstream iss(tmp);
     std::string tok;
-    while (iss >> tok) toks.push_back(tok);
+    while (iss >> tok) {
+        if (tok == "&&" || tok == "||" || tok == "!" || tok == "(" || tok == ")") {
+            toks.push_back(tok);
+        } else {
+            auto parts = tokenize(tok);
+            for (auto& p : parts) toks.push_back(p);
+        }
+    }
     return toks;
 }
 

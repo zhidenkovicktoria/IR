@@ -1,44 +1,86 @@
 #include "tokenizer.h"
 #include <cctype>
-#include <algorithm>
 #include <cstring>
 
-static bool is_token_char(unsigned char c) {
-    // ASCII alnum, hyphen, apostrophe, or UTF-8 continuation / Cyrillic lead
-    if (std::isalnum(c) || c == '-' || c == '\'') return true;
-    if (c >= 0xC0) return true;  // UTF-8 multibyte (кириллица и др.)
-    return false;
+// Приводит одну букву к нижнему регистру, в том числе русскую (UTF-8).
+static void push_lower(std::string& cur, const std::string& text, size_t& i) {
+    unsigned char c = (unsigned char)text[i];
+    if (c < 0x80) {
+        char lower = (char)std::tolower(c);
+        if (std::isalnum((unsigned char)lower) || lower == '-' || lower == '\'')
+            cur.push_back(lower);
+        else if (!cur.empty()) {
+            // разделитель — вызывающий сам решает, закрывать ли токен
+        }
+        i++;
+        return;
+    }
+    // двухбайтовая кириллица
+    if ((c & 0xE0) == 0xC0 && i + 1 < text.size()) {
+        unsigned char c1 = (unsigned char)text[i + 1];
+        if (c == 0xD0 && c1 >= 0x90 && c1 <= 0x9F) {          // А–П
+            cur.push_back((char)0xD0);
+            cur.push_back((char)(c1 + 0x20));
+        } else if (c == 0xD0 && c1 >= 0xA0 && c1 <= 0xAF) {   // Р–Я
+            cur.push_back((char)0xD1);
+            cur.push_back((char)(c1 - 0x20));
+        } else if (c == 0xD0 && c1 == 0x81) {                 // Ё
+            cur.push_back((char)0xD1);
+            cur.push_back((char)0x91);
+        } else {
+            cur.push_back((char)c);
+            cur.push_back((char)c1);
+        }
+        i += 2;
+        return;
+    }
+    if ((c & 0xF0) == 0xE0 && i + 2 < text.size()) {
+        cur.push_back((char)c);
+        cur.push_back(text[i + 1]);
+        cur.push_back(text[i + 2]);
+        i += 3;
+        return;
+    }
+    i++;
+}
+
+static bool is_sep(unsigned char c) {
+    if (c < 0x80) return !(std::isalnum(c) || c == '-' || c == '\'');
+    return c < 0xC0;
 }
 
 std::vector<std::string> tokenize(const std::string& text) {
     std::vector<std::string> tokens;
     std::string cur;
     for (size_t i = 0; i < text.size(); ) {
-        unsigned char c = text[i];
-        if (c < 0x80) {
-            char lower = std::tolower(c);
-            if (std::isalnum(lower) || lower == '-' || lower == '\'') {
-                cur.push_back(lower);
-            } else {
-                if (cur.size() >= 2) tokens.push_back(cur);
-                cur.clear();
-            }
+        unsigned char c = (unsigned char)text[i];
+        if (is_sep(c)) {
+            if (cur.size() >= 2) tokens.push_back(cur);
+            cur.clear();
             i++;
-        } else {
-            // UTF-8 sequence — считаем частью токена (кириллица)
-            cur.push_back(c);
-            if ((c & 0xE0) == 0xC0 && i+1 < text.size()) { cur.push_back(text[++i]); }
-            else if ((c & 0xF0) == 0xE0 && i+2 < text.size()) { cur.push_back(text[++i]); cur.push_back(text[++i]); }
-            i++;
+            continue;
+        }
+        size_t before = cur.size();
+        push_lower(cur, text, i);
+        if (cur.size() == before) {
+            if (cur.size() >= 2) tokens.push_back(cur);
+            cur.clear();
         }
     }
     if (cur.size() >= 2) tokens.push_back(cur);
     return tokens;
 }
 
+static std::string lower_token(const std::string& token) {
+    auto t = tokenize(token);
+    if (t.empty()) return token;
+    return t[0];
+}
+
 static const char* RU_SUFFIXES[] = {
     "иями", "ями", "ами", "ого", "ему", "ыми", "ими", "ей", "ий", "ый",
-    "ой", "ая", "ое", "ов", "ев", "ия", "ам", "ям", "а", "я", "о", "е", "и", nullptr
+    "ой", "ая", "ое", "ов", "ев", "ия", "ам", "ям", "ах", "ях",
+    "а", "я", "о", "е", "и", "ы", "у", "ю", nullptr
 };
 static const char* EN_SUFFIXES[] = {
     "ing", "ed", "es", "ly", "er", "or", "ion", "tion", "ness", nullptr
@@ -51,19 +93,19 @@ static bool ends_with(const std::string& s, const char* suf) {
 
 static bool has_cyrillic(const std::string& s) {
     for (unsigned char c : s) {
-        // упрощённо: байты UTF-8 кириллицы
-        if (c >= 0xD0 && c <= 0xD1) return true;
+        if (c == 0xD0 || c == 0xD1) return true;
     }
     return false;
 }
 
 std::string stem(const std::string& token) {
-    if (token.size() <= 3) return token;
-    const char** suffixes = has_cyrillic(token) ? RU_SUFFIXES : EN_SUFFIXES;
+    std::string t = lower_token(token);
+    if (t.size() <= 3) return t;
+    const char** suffixes = has_cyrillic(t) ? RU_SUFFIXES : EN_SUFFIXES;
     for (int i = 0; suffixes[i]; i++) {
-        if (ends_with(token, suffixes[i]) && token.size() - strlen(suffixes[i]) >= 3) {
-            return token.substr(0, token.size() - strlen(suffixes[i]));
+        if (ends_with(t, suffixes[i]) && t.size() - strlen(suffixes[i]) >= 3) {
+            return t.substr(0, t.size() - strlen(suffixes[i]));
         }
     }
-    return token;
+    return t;
 }

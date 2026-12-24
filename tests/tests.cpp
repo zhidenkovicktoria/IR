@@ -34,7 +34,11 @@ TEST(tok_basic) {
 }
 TEST(tok_cyrillic) {
     auto t = tokenize("Привет мир");
-    check(t.size() == 2 && t[0] == "Привет" && t[1] == "мир");
+    check(t.size() == 2 && t[0] == "привет" && t[1] == "мир");
+}
+TEST(tok_case_ru) {
+    auto t = tokenize("ПЕНТАГОН Хакеров");
+    check(t.size() == 2 && t[0] == "пентагон" && t[1] == "хакеров");
 }
 TEST(tok_lowercase) {
     auto t = tokenize("Python JAVA");
@@ -76,7 +80,9 @@ TEST(stem_short) { check(stem("а") == "а"); }
 TEST(stem_python) { check(stem("python") == "python"); }
 TEST(stem_gap) {
     check(stem("машина") == "машин");
-    check(stem("машины") == "машины");
+    check(stem("машины") == "машин");
+    check(stem("Пентагона") == stem("пентагон"));
+    check(stem("хакеров") == stem("хакер"));
 }
 
 TEST(idx_add_find) {
@@ -158,7 +164,7 @@ int main(int argc, char** argv) {
     if (want(argc, argv, "lab3")) {
         std::cout << "--- ЛР3 Токенизация ---\n";
         RUN(tok_empty); RUN(tok_spaces); RUN(tok_punctuation);
-        RUN(tok_basic); RUN(tok_cyrillic); RUN(tok_lowercase);
+        RUN(tok_basic); RUN(tok_cyrillic); RUN(tok_case_ru); RUN(tok_lowercase);
         RUN(tok_hyphen); RUN(tok_numbers); RUN(tok_mixed);
         RUN(tok_long_word); RUN(tok_yo); RUN(tok_apostrophe);
         std::cout << "\n";

@@ -14,10 +14,25 @@ namespace fs = std::filesystem;
 std::vector<std::string> tokenize(const std::string& text) {
     std::vector<std::string> tokens;
     std::string cur;
-    for (unsigned char c : text) {
-        char lower = std::tolower(c);
-        if (std::isalnum(lower) || lower == '-' || lower == '\'') cur.push_back(lower);
-        else { if (cur.size() >= 2) tokens.push_back(cur); cur.clear(); }
+    for (size_t i = 0; i < text.size(); ) {
+        unsigned char c = (unsigned char)text[i];
+        if (c < 0x80) {
+            char lower = (char)std::tolower(c);
+            if (std::isalnum((unsigned char)lower) || lower == '-' || lower == '\'') cur.push_back(lower);
+            else { if (cur.size() >= 2) tokens.push_back(cur); cur.clear(); }
+            i++;
+        } else if ((c & 0xE0) == 0xC0 && i + 1 < text.size()) {
+            unsigned char c1 = (unsigned char)text[i + 1];
+            if (c == 0xD0 && c1 >= 0x90 && c1 <= 0x9F) { cur.push_back((char)0xD0); cur.push_back((char)(c1 + 0x20)); }
+            else if (c == 0xD0 && c1 >= 0xA0 && c1 <= 0xAF) { cur.push_back((char)0xD1); cur.push_back((char)(c1 - 0x20)); }
+            else if (c == 0xD0 && c1 == 0x81) { cur.push_back((char)0xD1); cur.push_back((char)0x91); }
+            else { cur.push_back((char)c); cur.push_back((char)c1); }
+            i += 2;
+        } else {
+            if (cur.size() >= 2) tokens.push_back(cur);
+            cur.clear();
+            i++;
+        }
     }
     if (cur.size() >= 2) tokens.push_back(cur);
     return tokens;
