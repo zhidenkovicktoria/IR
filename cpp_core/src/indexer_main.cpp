@@ -54,8 +54,13 @@ static void build_from_dir(Index* idx, const char* dirpath) {
             index_add_term(idx, s.c_str(), doc_id);
         }
         doc_id++;
+        if (doc_id % 500 == 0) {
+            printf("Обработано документов: %u\n", doc_id);
+            fflush(stdout);
+        }
     }
     closedir(d);
+    printf("Всего документов: %u\n", doc_id);
     index_sort(idx);
 }
 
