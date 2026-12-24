@@ -8,6 +8,7 @@
 
     python3 lenta_corpus.py
     python3 lenta_corpus.py --limit 25000 --min-chars 800
+    python3 lenta_corpus.py --topics "Культура,Кино"   # по умолчанию только Культура
 """
 import argparse
 import bz2
@@ -63,11 +64,15 @@ def safe_name(title):
     return "".join(out).strip()[:80] or "doc"
 
 
-def extract(dump, out_dir, limit, min_chars):
+def extract(dump, out_dir, limit, min_chars, topic_filter=None):
     os.makedirs(out_dir, exist_ok=True)
     saved = 0
     seen = 0
     t0 = time.time()
+    # по умолчанию только культура
+    if topic_filter is None:
+        topic_filter = ["Культура"]
+    topic_filter = [t.lower() for t in topic_filter]
     with bz2.open(dump, "rt", encoding="utf-8", errors="replace", newline="") as fh:
         reader = csv.reader(fh)
         header = next(reader, None)
@@ -90,6 +95,11 @@ def extract(dump, out_dir, limit, min_chars):
             title = row[idx["title"]].strip() or "новость"
             url = row[idx["url"]].strip()
             topic = row[idx["topic"]].strip() if "topic" in idx and len(row) > idx["topic"] else ""
+            # фильтр по теме
+            if topic_filter:
+                topic_l = topic.lower()
+                if not any(tf in topic_l for tf in topic_filter):
+                    continue
             saved += 1
             path = os.path.join(out_dir, "lenta_%06d_%s.txt" % (saved, safe_name(title)))
             with open(path, "w", encoding="utf-8") as f:
@@ -117,9 +127,11 @@ def main():
     ap.add_argument("--raw-dir", default="raw")
     ap.add_argument("--limit", type=int, default=25000)
     ap.add_argument("--min-chars", type=int, default=800)
+    ap.add_argument("--topics", default="Культура", help="темы через запятую (по умолчанию только Культура)")
     ap.add_argument("--dump", default="")
     args = ap.parse_args()
     dump = args.dump or os.path.join(args.raw_dir, NAME)
+    topic_filter = [t.strip() for t in args.topics.split(",") if t.strip()] if args.topics else None
     if args.dump:
         if not os.path.exists(dump):
             print("нет файла", dump)
@@ -131,7 +143,8 @@ def main():
         download(URL, dump)
     else:
         print("дамп уже есть:", dump)
-    return extract(dump, args.out, args.limit, args.min_chars)
+    print("фильтр по темам:", topic_filter)
+    return extract(dump, args.out, args.limit, args.min_chars, topic_filter)
 
 
 if __name__ == "__main__":
