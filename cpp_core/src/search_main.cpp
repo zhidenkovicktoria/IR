@@ -166,11 +166,8 @@ int main(int argc, char** argv) {
 
         auto result = p.parse_or();
         printf("Запрос: %s\nНайдено: %zu\n", line, result.size());
-        int shown = 0;
-        for (auto d : result) {
-            if (shown++ >= 15) { printf("  ... и ещё %zu\n", result.size() - 15); break; }
+        for (auto d : result)
             printf("  [%u] %s\n", d, idx->forward[d].title.data);
-        }
         printf("\n");
     }
     index_free(idx);

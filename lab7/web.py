@@ -23,7 +23,7 @@ button{padding:10px 20px;font-size:16px;}
 a{color:#06c;}
 </style></head>
 <body>
-<h1>Булев поиск (ЛР7)</h1>
+<h1>Булев поиск</h1>
 <form method="get" action="/search">
 <input type="text" name="q" value="{{q}}" placeholder="запрос: слово1 слово2 || слово3 !слово4 (скобки)">
 <input type="hidden" name="offset" value="0">
