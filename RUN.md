@@ -8,8 +8,10 @@
 cd lab1
 python3 extract_text.py          # примеры из samples/
 # или скачать реальные документы из двух источников:
-python3 download_corpus.py corpus 200   # 100 wiki + 100 habr (для демо)
-ls corpus/*.txt | wc -l
+python3 fetch_dump.py --part 4
+python3 dump_corpus.py --limit 35000
+python3 lenta_corpus.py --limit 25000
+find corpus corpus_lenta -name '*.txt' | wc -l
 ```
 
 ## ЛР2 — Краулер (нужна MongoDB)

@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Быстрое извлечение корпуса из дампа Википедии (локальная обработка, без ограничений API).
+"""Извлечение корпуса из дампа Русской Википедии.
 
-После скачивания дампа (fetch_dump.py) этот скрипт за несколько минут выдаёт
-30-50 тысяч текстовых документов.
+Категории: биографии, культура и наука. География не берётся.
+Второй источник — не этот скрипт, а lenta_corpus.py (новости Lenta.ru).
 
-Использование:
     python3 dump_corpus.py --limit 35000
-    python3 dump_corpus.py --limit 200 --scan-limit 10000   # быстрая проба
 """
 import argparse
 import bz2
@@ -22,12 +20,16 @@ RE_REF = re.compile(r"<ref\b[^>]*>.*?</ref>", re.S | re.I)
 RE_TAG = re.compile(r"<[^>]+>")
 RE_TEMPLATE = re.compile(r"\{\{[^}]*\}\}")
 RE_LINK = re.compile(r"\[\[(?:[^|\]]*\|)?([^\]]+)\]\]")
-RE_CAT = re.compile(r"\[\[Категория:([^\]|]+)")
+RE_CAT = re.compile(r"\[\[(?:Категория|Category):([^\]|]+)", re.I)
 
+# Не география: биографии (категории «Родившиеся…» / «Умершие…»), культура и наука.
 TOPIC_KEYS = (
-    "город", "район", "област", "река", "озер", "гора", "остров", "поселок",
-    "село", "регион", "географ", "мыс", "полуостров", "пролив", "залив",
-    "населённые пункты", "населенные пункты", "муниципальн", "деревн",
+    "родивш", "умерш", "персонал",
+    "фильм", "кино", "актёр", "актер", "актрис", "режисс", "сериал",
+    "альбом", "музык", "песн", "писател", "поэт", "поэтесс", "роман",
+    "литератур", "художник", "театр",
+    "научн", "физик", "химик", "биолог", "математик", "астроном",
+    "программир", "компьютер", "технолог", "изобрет",
 )
 
 
@@ -68,27 +70,37 @@ def topic_match(cats, keys):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw-dir", default="raw")
+    ap.add_argument("--dump", default="", help="явный путь к .bz2")
     ap.add_argument("--out", default="corpus")
     ap.add_argument("--limit", type=int, default=35000)
     ap.add_argument("--min-chars", type=int, default=1500)
     ap.add_argument("--scan-limit", type=int, default=0)
     ap.add_argument("--shard", type=int, default=4)
+    ap.add_argument("--start-id", type=int, default=1)
     args = ap.parse_args()
+    file_prefix = "wiki"
+    use_topic = True
 
-    # ищем файл дампа
-    cands = [f for f in os.listdir(args.raw_dir)
-             if f.startswith("ruwiki-latest-pages-articles%d." % args.shard)
-             and f.endswith(".bz2")]
-    if not cands:
-        print("дамп не найден в %s — сначала запустите fetch_dump.py" % args.raw_dir)
-        return 1
-    dump = os.path.join(args.raw_dir, cands[0])
+    if args.dump:
+        dump = args.dump
+    else:
+        if not os.path.isdir(args.raw_dir):
+            print("нет каталога %s — сначала fetch_dump.py" % args.raw_dir)
+            return 1
+        cands = [f for f in os.listdir(args.raw_dir)
+                 if f.startswith("ruwiki-latest-pages-articles%d." % args.shard)
+                 and f.endswith(".bz2") and "multistream" not in f]
+        if not cands:
+            print("дамп Википедии не найден в %s — сначала fetch_dump.py --part %d" % (args.raw_dir, args.shard))
+            return 1
+        dump = os.path.join(args.raw_dir, sorted(cands)[0])
     print("дамп:", dump)
 
     os.makedirs(args.out, exist_ok=True)
     keys = tuple(k.lower() for k in TOPIC_KEYS)
 
-    docid = 0
+    docid = args.start_id - 1
+    saved = 0
     scanned = 0
     t0 = time.time()
     CHUNK = 8 << 20
@@ -96,7 +108,7 @@ def main():
 
     print("обработка дампа (лимит %d документов)..." % args.limit)
     with bz2.open(dump, "rb") as fh:
-        while docid < args.limit:
+        while saved < args.limit:
             blk = fh.read(CHUNK)
             if not blk:
                 break
@@ -118,9 +130,10 @@ def main():
                 wt = tm.group(1).decode("utf-8", "replace")
                 if is_redirect(wt):
                     continue
-                cats = categories(wt)
-                if not topic_match(cats, keys):
-                    continue
+                if use_topic:
+                    cats = categories(wt)
+                    if not topic_match(cats, keys):
+                        continue
                 plain = clean_wikitext(wt)
                 if len(plain) < args.min_chars:
                     continue
@@ -129,21 +142,22 @@ def main():
                 title = ttl.group(1).decode("utf-8", "replace").strip() if ttl else "doc"
                 docid += 1
                 safe = "".join(c if c.isalnum() or c in " _-" else "_" for c in title)[:80]
-                path = os.path.join(args.out, "wiki_%06d_%s.txt" % (docid, safe))
+                path = os.path.join(args.out, "%s_%06d_%s.txt" % (file_prefix, docid, safe))
                 with open(path, "w", encoding="utf-8") as f:
                     f.write(plain)
 
-                if docid % 500 == 0:
+                saved += 1
+                if saved % 500 == 0:
                     print("  документов: %d (просмотрено %d, %.0f док/с)" %
-                          (docid, scanned, docid / max(1.0, time.time() - t0)))
-                if docid >= args.limit:
+                          (saved, scanned, saved / max(1.0, time.time() - t0)))
+                if saved >= args.limit:
                     break
                 if args.scan_limit and scanned >= args.scan_limit:
                     break
             if args.scan_limit and scanned >= args.scan_limit:
                 break
 
-    print("готово: %d документов за %.0f с" % (docid, time.time() - t0))
+    print("готово: %d документов за %.0f с" % (saved, time.time() - t0))
     print("файлы лежат в папке:", args.out)
     return 0
 

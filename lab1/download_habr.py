@@ -34,6 +34,9 @@ def extract_text(html):
 
 
 def main():
+    print("Habr больше не второй источник корпуса.")
+    print("Нужен дамп Lenta.ru: python3 lenta_corpus.py --limit 25000")
+    return
     if len(sys.argv) < 3:
         print("Использование: python3 download_habr.py <папка> <количество>")
         return

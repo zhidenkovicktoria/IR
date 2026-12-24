@@ -17,7 +17,7 @@ logic:
       source: wikipedia
     - url: https://ru.wikipedia.org/wiki/Java
       source: wikipedia
-    - url: https://habr.com/ru/
-      source: habr
-    - url: https://habr.com/ru/hubs/python/
-      source: habr
+    - url: https://lenta.ru/
+      source: lenta
+    - url: https://lenta.ru/rubrics/russia/
+      source: lenta

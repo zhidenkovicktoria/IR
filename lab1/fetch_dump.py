@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Скачивание части официального дампа ru.wikipedia (быстрый способ получить 30-50к документов).
+"""Скачивание части официального дампа Русской Википедии.
 
-Использование:
-    python3 fetch_dump.py --part 4
+Второй источник сюда не входит: это Lenta.ru, скрипт lenta_corpus.py.
+Английская Википедия вторым источником не считается.
+
     python3 fetch_dump.py --list
+    python3 fetch_dump.py --part 4
 """
 import argparse
 import os
@@ -13,8 +15,12 @@ import sys
 import time
 import urllib.request
 
-INDEX_URL = "https://dumps.wikimedia.org/ruwiki/latest/"
 UA = "MAI-IR-Lab/1.0 (educational)"
+PROJECTS = ("ruwiki",)
+
+
+def index_url(project):
+    return "https://dumps.wikimedia.org/%s/latest/" % project
 
 
 def http_get(url, headers=None, timeout=120):
@@ -25,23 +31,35 @@ def http_get(url, headers=None, timeout=120):
     return urllib.request.urlopen(req, timeout=timeout)
 
 
-def list_parts():
-    with http_get(INDEX_URL) as r:
+def list_parts(project):
+    with http_get(index_url(project)) as r:
         html = r.read().decode("utf-8", "replace")
-    rows = re.findall(r'<a href="([^"]+\.bz2)">[^<]*</a>\s+(\d{2}-\w{3}-\d{4} \d{2}:\d{2})\s+(\d+)', html)
+    rows = re.findall(
+        r'<a href="([^"]+\.bz2)">[^<]*</a>\s+(\d{2}-\w{3}-\d{4} \d{2}:\d{2})\s+(\d+)',
+        html,
+    )
+    name_re = re.compile(
+        r"^%s-latest-pages-articles(\d*)\.xml(?:-p(\d+)p(\d+))?\.bz2$" % re.escape(project)
+    )
     parts = []
     for name, date, size in rows:
-        m = re.match(r"ruwiki-latest-pages-articles(\d+)\.xml-p(\d+)p(\d+)\.bz2$", name)
-        if m:
-            parts.append({
-                "shard": int(m.group(1)),
-                "name": name,
-                "first": int(m.group(2)),
-                "last": int(m.group(3)),
-                "date": date,
-                "size": int(size)
-            })
-    parts.sort(key=lambda p: p["shard"])
+        if "multistream" in name or "index" in name:
+            continue
+        m = name_re.match(name)
+        if not m:
+            continue
+        shard = int(m.group(1) or 0)
+        first = int(m.group(2) or 0)
+        parts.append({
+            "shard": shard,
+            "name": name,
+            "first": first,
+            "date": date,
+            "size": int(size),
+        })
+    parts.sort(key=lambda x: (x["shard"], x["first"], x["name"]))
+    for i, part in enumerate(parts, 1):
+        part["n"] = i
     return parts
 
 
@@ -76,31 +94,52 @@ def download(url, dest, chunk=1 << 20):
     return dest
 
 
+def pick(parts, project, part_no):
+    if project == "ruwiki":
+        # Исторический ключ: --part 4 это номер куска в имени файла.
+        found = [p for p in parts if p["shard"] == part_no]
+        if found:
+            return found[0]
+    if 1 <= part_no <= len(parts):
+        return parts[part_no - 1]
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", type=int, default=4, help="номер части (shard)")
+    ap.add_argument("--project", default="ruwiki", choices=PROJECTS)
+    ap.add_argument("--part", type=int, default=0,
+                    help="ruwiki: номер куска (4). ruwikinews: номер строки из --list")
     ap.add_argument("--out", default="raw")
     ap.add_argument("--list", action="store_true")
     args = ap.parse_args()
-    parts = list_parts()
+    parts = list_parts(args.project)
     if args.list:
-        print("%6s %-52s %10s" % ("shard", "файл", "МБ"))
+        print("%4s %6s %-62s %8s" % ("N", "shard", "файл", "МБ"))
         for p in parts:
-            print("%6d %-52s %10.1f" % (p["shard"], p["name"], p["size"] / 1048576))
-        return
-    want = [p for p in parts if p["shard"] == args.part]
-    if not want:
-        print("часть %d не найдена" % args.part)
-        return
-    p = want[0]
+            print("%4d %6d %-62s %8.1f" % (p["n"], p["shard"], p["name"], p["size"] / 1048576))
+        return 0
+    if args.part:
+        chosen = pick(parts, args.project, args.part)
+    elif args.project == "ruwiki":
+        chosen = pick(parts, args.project, 4)
+    else:
+        # Один кусок 150–400 МБ: качается как часть Википедии и содержит десятки тысяч новостей.
+        band = [p for p in parts if 150 * 1048576 <= p["size"] <= 400 * 1048576]
+        chosen = max(band, key=lambda p: p["size"]) if band else max(parts, key=lambda p: p["size"])
+        print("взят кусок N=%d (%0.1f МБ). Другие: --list" % (chosen["n"], chosen["size"] / 1048576))
+    if not chosen:
+        print("часть %s не найдена, смотрите --list" % args.part)
+        return 1
     os.makedirs(args.out, exist_ok=True)
-    dest = os.path.join(args.out, p["name"])
+    dest = os.path.join(args.out, chosen["name"])
     if os.path.exists(dest) and os.path.getsize(dest) > 0:
         print("уже скачано: %s" % dest)
-        return
-    print("качаю %s (%.1f МБ)" % (p["name"], p["size"] / 1048576))
-    download(INDEX_URL + p["name"], dest)
+        return 0
+    print("качаю %s (%.1f МБ)" % (chosen["name"], chosen["size"] / 1048576))
+    download(index_url(args.project) + chosen["name"], dest)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
